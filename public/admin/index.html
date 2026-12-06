@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昇活家後台</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ec;--paper:#fff;--ink:#262a2b;--soft:#6f7470;--line:#e0dace;--deep:#234f4a;--teal:#2e7a72;--heart:#e99559;--tint:#eef3f1;--red:#b4432f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+header{background:var(--deep);color:#fff;display:flex;align-items:center;gap:18px;padding:0 max(3vw,16px);height:60px;position:sticky;top:0;z-index:3}
+header b{font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px;letter-spacing:.12em}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tabs button{background:none;border:0;color:#c9d9d5;padding:0 14px;height:60px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--heart)}
+main{max-width:1200px;margin:0 auto;padding:24px max(3vw,16px) 80px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar input[type=search]{flex:1 1 220px;min-height:42px;padding:0 14px;border:1px solid var(--line);background:#fff}
+.bar select{min-height:42px;padding:0 10px;border:1px solid var(--line);background:#fff}
+.btn{min-height:42px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.danger{background:#fff;color:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin:0 0 18px;color:var(--soft)}
+.stats b{font-size:22px;color:var(--ink);font-weight:500;margin-right:4px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:500;color:var(--soft);font-size:13px;background:#faf8f4}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.off td{color:#a3a7a4}
+.sw{position:relative;display:inline-block;width:44px;height:24px}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#cfd2cf;border-radius:24px;cursor:pointer;transition:.2s}
+.sw span::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--teal)}
+.sw input:checked+span::before{transform:translateX(20px)}
+.sw input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;background:var(--tint);color:var(--teal);margin:1px 2px 1px 0}
+.plats{font-size:12px;color:var(--soft)}
+.link{background:none;border:0;color:var(--teal);cursor:pointer;padding:6px 4px;text-decoration:underline}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(20,26,24,.45);display:none;z-index:5}
+.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100vw);background:var(--bg);z-index:6;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);background:#fff}
+.dh h2{margin:0;font-family:"Noto Serif TC",serif;font-weight:600;font-size:19px}
+.dbody{overflow:auto;padding:20px 22px;flex:1}
+.df{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line);background:#fff;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label.f{display:flex;flex-direction:column;gap:4px;margin-bottom:14px;font-size:13px;color:var(--soft)}
+label.f input,label.f select,label.f textarea{min-height:42px;padding:8px 12px;border:1px solid var(--line);background:#fff;font-size:15px;color:var(--ink)}
+label.f textarea{min-height:84px;resize:vertical}
+.full{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-size:13px;color:var(--soft);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:0 12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.swatch{width:36px;height:36px;padding:0!important;border:2px solid transparent!important}
+.swatch[aria-pressed=true]{border-color:var(--ink)!important}
+h3.sec{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+/* wishes */
+.wish{background:#fff;border:1px solid var(--line);padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:10px 18px}
+.wish p{margin:0;font-size:16px}
+.wish small{color:var(--soft)}
+.wish .ctl{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.wish textarea{grid-column:1/-1;width:100%;min-height:60px;padding:8px 12px;border:1px solid var(--line)}
+.wish .act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.st-新願望{color:var(--heart)}
+/* login, toast */
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);padding:32px}
+.login h1{font-family:"Noto Serif TC",serif;font-weight:600;font-size:22px;margin:0 0 6px;letter-spacing:.1em}
+.login input{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);margin:14px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;z-index:9;display:none}
+.toast.on{display:block}
+.err{color:var(--red);font-size:14px;min-height:1.4em}
+.empty{text-align:center;color:var(--soft);padding:40px}
+@media(max-width:760px){
+ .hide-m{display:none}
+ .grid2{grid-template-columns:1fr}
+ header{height:auto;flex-wrap:wrap;padding-top:10px}
+ .tabs{margin-left:0;width:100%}.tabs button{height:44px}
+ .wish{grid-template-columns:1fr}.wish .ctl{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+}
+.own{display:inline-block;font-size:11px;background:var(--deep);color:#fff;padding:0 6px;margin-left:6px;vertical-align:2px}
+.thumb{width:44px;height:44px;object-fit:cover;background:var(--tint);display:block}
+.up{display:flex;gap:12px;align-items:center}.up img{width:84px;height:84px;object-fit:cover;background:var(--tint)}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.user{color:#c9d9d5;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昇活家 SHO LIFE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, literary, warm — a select shop that knows your parents by name
+   IDEA: a lifestyle magazine about home: morning light, rooms, chosen objects
+   PICTURE: a still life by the window, then a house you can walk through room by room
+   COLOUR and TYPE: warm paper, deep logo teal bands, muted plate colours, heart orange; Noto Serif TC, Cormorant italic numerals
+   LAYOUT: masthead + season note, hero, situations, house map, shelf, check, gifts, trials, wishes, colophon */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f2ec,#151917);--paper:light-dark(#fbfaf7,#1c211f);--ink:light-dark(#262a2b,#ebeee9);--soft:light-dark(#6f7470,#a3aca6);
+--line:light-dark(#dcd6ca,#313835);--deep:#234f4a;--teal:light-dark(#2e7a72,#82c6bb);--heart:#e99559;--tint:light-dark(#ebe6dc,#222826)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{font-size:16px}
+html.big{font-size:20px;--soft:light-dark(#3f4441,#d2d8d4);--line:light-dark(#b9b2a4,#56605b)}
+html.big .why,html.big .lead{color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 1rem/1.95 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.05em;overflow-x:clip}
+.band{padding:clamp(48px,7vw,104px) max(6vw,20px)}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3,.serif{font-family:"Noto Serif TC",serif;font-weight:400}
+.num{font-family:"Cormorant Garamond",serif;font-style:italic}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+/* season */
+.season{background:var(--deep);color:#eef3f1;font-size:.875rem;text-align:center;padding:10px 20px}
+.season b{font-weight:500;color:#f3c39b;margin-right:10px}
+.season button{all:unset;cursor:pointer;border-bottom:1px solid currentColor;margin-left:10px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nv{display:flex;align-items:center;gap:20px;padding:12px max(6vw,20px);max-width:1280px;margin:0 auto}
+.logo{display:block;flex:none;width:118px;background:#fff;padding:6px 10px;border-radius:2px}
+.logo img{display:block;width:100%;height:auto}
+.links{display:flex;gap:22px;overflow-x:auto;flex:1;scrollbar-width:none;font-size:.875rem}
+.links a{flex:none;text-decoration:none;padding:10px 0}
+.links a:hover{color:var(--teal)}
+.big-t{flex:none;display:flex;align-items:center;gap:0;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:none;cursor:pointer;font-size:.875rem}
+.big-t[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.vt{display:flex;gap:clamp(18px,3vw,36px);justify-content:center;align-items:flex-start}
+.vt h1{writing-mode:vertical-rl;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.35;letter-spacing:.32em;margin:0;font-weight:300}
+.vt p{writing-mode:vertical-rl;margin:0;color:var(--soft);font-size:.95rem;letter-spacing:.3em;line-height:2.2;white-space:nowrap;padding-top:4.5em}
+.seal{writing-mode:vertical-rl;font-size:.75rem;color:var(--teal);letter-spacing:.4em;border-left:1px solid var(--teal);padding-left:8px;margin-top:9em}
+.still{position:relative;aspect-ratio:5/4;width:100%}
+.still svg{position:absolute;inset:0;width:100%;height:100%}
+/* section heads */
+.sh{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.sh h2{font-size:clamp(1.5rem,3vw,2rem);margin:0;letter-spacing:.14em}
+.sh .num{font-size:1.4rem;color:var(--teal)}
+.lead{color:var(--soft);margin:0 0 clamp(28px,4vw,44px);max-width:36em}
+.dark{background:var(--deep);color:#eef3f1}.dark .num{color:#f3c39b}.dark .lead{color:#c9d9d5}
+/* situations */
+.sits{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(32px,4vw,48px)}
+.sit{cursor:pointer;min-height:44px;padding:6px 18px;border:1px solid var(--line);background:var(--paper);font-size:.95rem}
+.sit[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,60px) clamp(20px,3vw,40px)}
+.card{display:flex;flex-direction:column}
+.card:nth-child(3n+2){margin-top:clamp(0px,5vw,64px)}
+.pic{aspect-ratio:4/5;position:relative;overflow:hidden;margin-bottom:20px;cursor:pointer;border:0;padding:0;background:none;width:100%;display:block}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s}
+.pic:hover svg{transform:scale(1.03)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;color:var(--soft)}
+.meta .num{font-size:1.25rem;color:var(--teal)}
+.card h3{margin:4px 0 6px;font-size:1.25rem;letter-spacing:.1em;line-height:1.5}
+.why{margin:0 0 10px;color:var(--soft);font-size:.95rem}
+.nf{font-size:.85rem;color:var(--soft);border-left:2px solid var(--heart);padding-left:10px;margin:0 0 16px;flex:1}
+.more{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:44px;background:none;border:0;border-bottom:1px solid var(--ink);cursor:pointer;padding:0;font-size:.9rem}
+.more:hover{color:var(--teal);border-color:var(--teal)}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:clamp(32px,4vw,48px);padding-bottom:8px;color:var(--soft);font-size:.9rem}
+.gbar input{flex:0 1 260px;min-height:44px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;text-align:right}
+@media(max-width:600px){.gbar input{flex:1 1 100%;text-align:left}}
+.own{display:inline-block;font-family:"Noto Sans TC",sans-serif;font-style:normal;font-size:.72rem;letter-spacing:.1em;background:var(--deep);color:#fff;padding:1px 8px;margin-left:10px;vertical-align:3px}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--soft)}
+/* house */
+.house{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hfig{position:relative;aspect-ratio:10/8;width:100%}
+.hfig svg{position:absolute;inset:0;width:100%;height:100%}
+.room{cursor:pointer}
+.room rect.hit{fill:transparent;transition:fill .25s}
+.room:hover rect.hit,.room.on rect.hit{fill:rgba(243,195,155,.22)}
+.room text{font-family:"Noto Serif TC",serif;font-size:15px;fill:#eef3f1;letter-spacing:3px}
+.room:focus-visible{outline:none}.room:focus-visible rect.hit{stroke:#f3c39b;stroke-width:3}
+.rp h3{font-size:1.6rem;margin:0 0 6px;letter-spacing:.14em}
+.rp p{color:#c9d9d5;margin:0 0 18px}
+.rp ul{list-style:none;padding:0;margin:0;border-top:1px solid rgba(255,255,255,.2)}
+.rp li{border-bottom:1px solid rgba(255,255,255,.2)}
+.rp li button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:14px 0;min-height:44px;box-sizing:border-box}
+.rp li button:hover{color:#f3c39b}
+.rp li button:focus-visible{outline:2px solid #f3c39b}
+/* panels */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,3vw,36px)}
+.q{border-bottom:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.q span{flex:1}
+.yn{display:flex;flex:none}
+.yn button{min-width:56px;min-height:44px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.yn button+button{border-left:0}
+.yn button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.line{background:#06c755;border-color:#06c755;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.res h3{font-size:1.3rem;margin:0 0 8px;letter-spacing:.1em}
+.res ol{padding-left:1.4em;margin:0 0 6px}
+.res li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.res li button{all:unset;cursor:pointer;border-bottom:1px solid var(--teal)}
+.res .hint{color:var(--soft);font-size:.85rem}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;font-size:.9rem}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cardmsg{font-family:"Noto Serif TC",serif;background:var(--tint);padding:18px 20px;line-height:2;margin:10px 0 0;white-space:pre-line}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:8px;margin-top:8px;font-weight:500}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);letter-spacing:.04em}
+textarea{min-height:110px;resize:vertical}
+/* trials */
+.trial{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px}
+.trial div{background:var(--paper);padding:20px}
+.trial b{display:block;font-family:"Noto Serif TC",serif;font-weight:400;font-size:1.1rem;margin-bottom:4px}
+.trial span{color:var(--soft);font-size:.875rem}
+/* wishes */
+.wl{list-style:none;padding:0;margin:0}
+.wl li{border-bottom:1px solid var(--line);padding:14px 0}
+.wl small{display:block;color:var(--soft);font-size:.8rem}
+.status{font-size:.85rem;color:var(--soft);min-height:1.5em;margin-top:8px}
+/* dialog */
+dialog{border:0;padding:0;max-width:min(920px,94vw);width:100%;background:var(--bg);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:rgba(20,26,24,.55)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.dlg .pic{margin:0;aspect-ratio:auto;min-height:100%;cursor:default}
+.dlg .pic:hover svg{transform:none}
+.db{padding:clamp(22px,3vw,40px);overflow:auto;max-height:92vh}
+.db h2{font-size:1.7rem;margin:0 0 4px;letter-spacing:.12em}
+.db h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:.95rem;margin:20px 0 4px;letter-spacing:.1em}
+.db p{margin:0;color:var(--soft)}
+.db .nfx{border-left:2px solid var(--heart);padding-left:12px}
+.buy{display:grid;gap:8px;margin-top:8px}
+.buy a{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 18px;border:1px solid var(--ink);text-decoration:none}
+.buy a:hover{background:var(--ink);color:var(--bg)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:var(--bg);cursor:pointer;font-size:1.4rem;z-index:2}
+.ucard{background:#fff;color:#1d2122;padding:28px;border:2px solid #234f4a;font-size:1.3rem;line-height:1.8}
+.ucard h2{font-size:1.9rem;margin:0 0 12px;color:#234f4a}
+.ucard ol{padding-left:1.4em;margin:0}
+.ucard li{margin-bottom:10px}
+.ucard .warn{margin-top:14px;padding-top:12px;border-top:1px dashed #9aa;font-size:1.05rem}
+.sample{font-size:.8rem;color:var(--soft);margin:40px 0 0;text-align:center}
+footer{background:var(--paper);border-top:1px solid var(--line);font-size:.85rem;color:var(--soft)}
+.foot{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,5vw,64px)}
+footer p{margin:0 0 6px;max-width:46em}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card:nth-child(3n+2){margin-top:0}.card:nth-child(2n){margin-top:clamp(0px,7vw,48px)}.house,.two{grid-template-columns:1fr}.trial{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.vt p{font-size:.85rem;letter-spacing:.2em}.grid{grid-template-columns:1fr}.card:nth-child(2n){margin-top:0}.dlg{grid-template-columns:1fr}.dlg .pic{aspect-ratio:4/3;min-height:0}.foot{grid-template-columns:1fr}.big-t span{display:none}.nv{gap:12px}.logo{width:96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="season" id="season"></div>
+<nav><div class="nv">
+  <a href="#top" class="logo" aria-label="昇活家首頁"><img src="logo.png" alt="昇活家 SHO LIFE"></a>
+  <div class="links"><a href="#sit">情境找物</a><a href="#home">逛一間家</a><a href="#check">安心檢查</a><a href="#gift">送禮清單</a><a href="#trial">真人試用</a><a href="#wish">許願池</a></div>
+  <button class="big-t" id="bigT" aria-pressed="false">大<span>字模式</span></button>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div class="vt">
+    <span class="seal">SHO LIFE 昇活家</span>
+    <p>從中高齡與家人的真實需要出發，<br>挑選好用的，也親手做出還沒有的。</p>
+    <h1>從需要<br>出發</h1>
+  </div>
+  <div class="still" aria-hidden="true"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e3d6"/><stop offset="1" stop-color="#d8d0bf"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e8" stop-opacity=".85"/><stop offset="1" stop-color="#fff8e8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b99a76"/><stop offset="1" stop-color="#8f7254"/></linearGradient>
+    <linearGradient id="cupg" x1="0" x2="1"><stop offset="0" stop-color="#fdfcf9"/><stop offset=".7" stop-color="#ece7dd"/><stop offset="1" stop-color="#d9d2c4"/></linearGradient></defs>
+    <rect width="500" height="400" fill="url(#wall)"/>
+    <rect x="250" y="34" width="190" height="196" fill="#f4efe3" stroke="#c9bfab" stroke-width="6"/><path d="M345 34v196M250 132h190" stroke="#c9bfab" stroke-width="4"/>
+    <path d="M250 34L440 34 300 400 40 400z" fill="url(#beam)" opacity=".55"/>
+    <g fill="none" stroke="#5f8a6f" stroke-width="2"><path d="M380 270c-6-40-30-70-62-86M380 270c4-44 22-80 52-98M380 270c-18-26-44-38-74-36"/></g>
+    <g fill="#6f9a7f"><ellipse cx="322" cy="190" rx="16" ry="7" transform="rotate(-38 322 190)"/><ellipse cx="428" cy="176" rx="17" ry="7" transform="rotate(34 428 176)"/><ellipse cx="310" cy="236" rx="15" ry="6" transform="rotate(-8 310 236)"/><ellipse cx="350" cy="214" rx="13" ry="5" transform="rotate(-50 350 214)"/><ellipse cx="408" cy="212" rx="13" ry="5" transform="rotate(48 408 212)"/></g>
+    <path d="M358 262h44l-6 44h-32z" fill="#d7cdbb"/><path d="M358 262h44v6h-44z" fill="#ebe4d6"/>
+    <rect x="0" y="300" width="500" height="100" fill="url(#table)"/><rect x="0" y="300" width="500" height="5" fill="#cdb18f"/>
+    <ellipse cx="160" cy="318" rx="62" ry="8" fill="#6b543d" opacity=".35"/>
+    <path d="M142 190h40l18 64h-76z" fill="#f2ece0"/><path d="M182 190l18 64h-14l-14-64z" fill="#ddd3c2"/>
+    <rect x="157" y="254" width="10" height="56" fill="#3a3f3e"/><ellipse cx="162" cy="312" rx="34" ry="6" fill="#2f3433"/>
+    <ellipse cx="162" cy="262" rx="70" ry="22" fill="#fff4d6" opacity=".45"/>
+    <ellipse cx="292" cy="320" rx="38" ry="6" fill="#6b543d" opacity=".35"/>
+    <path d="M262 270h56v36a12 12 0 0 1-12 12h-32a12 12 0 0 1-12-12z" fill="url(#cupg)"/><path d="M318 280a12 12 0 0 1 0 24" fill="none" stroke="#e2dccf" stroke-width="5"/>
+    <ellipse cx="290" cy="270" rx="28" ry="5" fill="#c49a6c"/><path d="M282 258c-6-8 6-12 0-22M296 256c-6-8 6-12 0-22" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+    <rect x="390" y="302" width="80" height="14" rx="2" fill="#2e7a72"/><rect x="396" y="290" width="70" height="12" rx="2" fill="#e8e1d3"/>
+    <g transform="translate(212 120) rotate(-12)"><path d="M0 0c-14-14-26-6-18 8 6 8 14 6 18-8zM0 0c14-14 26-6 18 8-6 8-14 6-18-8z" fill="#2e7a72"/><path d="M0 0c-8 10-16 16-10 22 4 2 8-6 10-22zM0 0c8 10 16 16 10 22-4 2-8-6-10-22z" fill="#3f9086"/><path d="M0-4v24" stroke="#234f4a" stroke-width="2"/></g>
+    <circle cx="430" cy="62" r="4" fill="#e99559"/>
+  </svg></div>
+</div></header>
+
+<section class="band" id="sit" style="padding-top:0"><div class="wrap">
+  <div class="sh"><span class="num">i.</span><h2>從生活裡的小事找起</h2></div>
+  <p class="lead">每一件選物，都從一個真實的生活需要開始。選一個你或爸媽最近遇到的狀況。</p>
+  <div class="sits" id="sits" role="group" aria-label="生活情境"></div>
+  <div class="gbar"><span id="count"></span><input id="gq" type="search" placeholder="搜尋選物，例如：夜燈" aria-label="搜尋選物"></div>
+  <div class="grid" id="grid"></div>
+  <div id="moreWrap" style="text-align:center;margin-top:48px"><button class="btn ghost" id="moreBtn"></button></div>
+  
+</div></section>
+
+<section class="band dark" id="home"><div class="wrap">
+  <div class="sh"><span class="num">ii.</span><h2>逛一間家</h2></div>
+  <p class="lead">點一個房間，看看那裡可以多一點安心。</p>
+  <div class="house">
+    <div class="hfig"><svg viewBox="0 0 500 400" id="houseSvg" role="group" aria-label="家的平面圖">
+      <path d="M40 150L250 30 460 150" fill="none" stroke="#f3c39b" stroke-width="3"/>
+      <path d="M232 92c-6-6-14-3-10 4l10 10 10-10c4-7-4-10-10-4z" fill="#e99559" transform="translate(18 0)"/>
+      <rect x="60" y="150" width="380" height="230" fill="#2b5b55" stroke="#9cbfb8" stroke-width="2"/>
+      <path d="M250 150v230M60 265h380M155 265v115" stroke="#9cbfb8" stroke-width="2"/>
+      <g fill="none" stroke="#c9dcd8" stroke-width="1.6" opacity=".8">
+        <rect x="80" y="185" width="70" height="40" rx="4"/><rect x="86" y="178" width="22" height="12" rx="3"/>
+        <rect x="290" y="190" width="110" height="34" rx="6"/><path d="M300 190v-14h90v14"/>
+        <path d="M80 360h50M88 330h34v30"/><circle cx="105" cy="300" r="8"/>
+        <rect x="180" y="300" width="50" height="58" rx="4"/><circle cx="205" cy="318" r="9"/>
+        <rect x="290" y="300" width="60" height="30"/><path d="M380 300v60M380 330h40"/>
+      </g>
+    </svg></div>
+    <div class="rp" id="roomPanel" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+  <div class="sh"><span class="num">iii.</span><h2>爸媽家安心檢查</h2></div>
+  <p class="lead">七個問題，一分鐘完成。結果可以直接傳到 LINE 給家人。</p>
+  <div class="two">
+    <div class="panel" id="quiz"></div>
+    <div class="panel res" id="quizRes" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="gift" style="background:var(--tint)"><div class="wrap">
+  <div class="sh"><span class="num">iv.</span><h2>送禮清單產生器</h2></div>
+  <p class="lead">選對象和預算，幫你配好一份禮物清單，連卡片上的話都寫好了。</p>
+  <div class="two">
+    <div class="panel">
+      <div class="field"><span>送給誰</span><div class="opts" id="gWho"></div></div>
+      <div class="field"><span>預算</span><div class="opts" id="gBud"></div></div>
+      <div class="field"><span>節日</span><div class="opts" id="gOcc"></div></div>
+    </div>
+    <div class="panel res" id="giftRes" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="trial"><div class="wrap">
+  <div class="sh"><span class="num">v.</span><h2>真人試用紀錄</h2></div>
+  <p class="lead">每件選物都會請真實的長輩試用，記錄四件事。第一批試用者招募中，紀錄會陸續公開。</p>
+  <div class="trial">
+    <div><b>拿得穩嗎</b><span>重量、握感、手小或手沒力時好不好拿</span></div>
+    <div><b>看得懂嗎</b><span>不看說明，第一次能不能自己用</span></div>
+    <div><b>用得久嗎</b><span>用滿兩週後，還會不會繼續用</span></div>
+    <div><b>不適合誰</b><span>試用中發現的限制，誠實寫出來</span></div>
+  </div>
+  <div class="row"><a class="btn line" id="trialLine" href="#" target="_blank" rel="noopener">報名成為試用者（LINE）</a></div>
+</div></section>
+
+<section class="band dark" id="wish"><div class="wrap two">
+  <div>
+    <div class="sh"><span class="num">vi.</span><h2>許願池</h2></div>
+    <p class="lead">生活裡有什麼小困擾？寫下來，我們去幫你找解法。市面上找不到的，我們試著自己做出來。</p>
+    <label class="field" for="wText"><span>你的困擾</span><textarea id="wText" maxlength="200" placeholder="例如：我媽打開罐頭很吃力"></textarea></label>
+    <label class="field" for="wName"><span>暱稱（選填）</span><input id="wName" type="text" maxlength="20" placeholder="例如：台中的女兒"></label>
+    <input id="wHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" name="website">
+    <button class="btn" id="wSend" style="background:#eef3f1;color:#234f4a;border-color:#eef3f1">送出願望</button>
+    <div class="status" id="wStatus" style="color:#c9d9d5"></div>
+  </div>
+  <div><h3 class="serif" style="font-size:1.2rem;letter-spacing:.12em;margin:0 0 8px">大家的願望</h3><ul class="wl" id="wList"></ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+  <div class="logo"><img src="logo.png" alt="昇活家"></div>
+  <div><p class="serif" style="font-size:1.1rem;color:var(--ink);letter-spacing:.2em">關於昇活家</p>
+  <p>昇活家從中高齡與家人的真實需要出發。我們一件件挑選好用的生活用品，找不到合適的，就自己設計、製作。</p>
+  <p>所有商品都由昇活家販售、出貨與提供售後服務。你可以在蝦皮、momo、PChome、Amazon 上的昇活家官方賣場購買，選你最習慣的平台就好；各平台售價可能略有不同，以賣場頁面為準。</p>
+  <p>選物內容為生活用品建議，不能取代醫師或治療師的專業意見。</p></div>
+</div></footer>
+
+<dialog id="dlg"><button class="x" id="dlgX" aria-label="關閉">×</button><div id="dlgBody"></div></dialog>
+
+<script>
+{
+const API_URL='/api'; // Cloudflare Pages Functions
+let LINE_OA='https://line.me/R/ti/p/@sholife'; // 以後台「設定」為準
+let SITE='https://sholife.tw';
+const PLAT={shopee:['蝦皮購物',k=>'https://shopee.tw/search?keyword='+encodeURIComponent(k)],momo:['momo 購物網',k=>'https://www.momoshop.com.tw/search/searchShop.jsp?keyword='+encodeURIComponent(k)],pchome:['PChome 24h',k=>'https://24h.pchome.com.tw/search/?q='+encodeURIComponent(k)],amazon:['Amazon',k=>'https://www.amazon.com/s?k='+encodeURIComponent(k)]};
+const SITS=[['night','夜裡怕摸黑'],['slip','地板容易滑'],['bend','彎腰拿東西吃力'],['read','字太小看不清'],['grip','手沒力打不開'],['stiff','久坐肩頸僵'],['cold','天冷手腳冰'],['forget','東西常常忘'],['sleep','想睡得更好'],['out','出門散步'],['bath','洗澡不方便'],['eat','吃飯喝水']];
+// 十件主打選物的詳細內容，覆蓋 products.js 的同名商品
+const CORE=[
+ {id:'light',n:'人體感應小夜燈',p:390,sit:['night'],room:'bed',kw:'人體感應 小夜燈',on:['shopee','momo','pchome','amazon'],why:'夜裡起身，光便悄悄亮起。走廊、床邊、浴室門口，都留一盞溫柔。',fit:'晚上會起床的人、走廊沒有開關的家',nf:'需要整夜亮著的人，感應燈約 30 秒後會自動熄滅。',use:['撕開背膠，貼在床邊或走廊離地約 30 公分處','有人經過會自動亮，離開後自己熄滅','燈變暗時記得充電或換電池'],warn:'不要貼在浴室裡會被水噴到的地方'},
+ {id:'shoe',n:'防滑室內拖鞋',p:450,sit:['slip'],room:'bath',kw:'防滑 室內拖鞋',on:['shopee','momo','pchome'],why:'深紋鞋底、包覆好穿脫，走過浴室與廚房，每一步都踏實。',fit:'家裡是磁磚地、浴室外常有水的家',nf:'腳背很腫或需要特殊鞋墊的人，請先試穿確認。',use:['選比平常大半號，穿起來不擠腳','鞋底磨平了就換新的','進浴室前在踏墊上踩乾再走'],warn:'鞋底沾到油或肥皂水一樣會滑'},
+ {id:'box',n:'一週分格收納盒',p:199,sit:['forget'],room:'bed',kw:'一週 分格 收納盒',on:['shopee','momo','pchome','amazon'],why:'七日分格、字樣清楚，把一週的小事整整齊齊收好。',fit:'需要每天固定做某件事的人',nf:'手指不靈活的人，小格蓋子需要用指尖掀開。',use:['每週固定一天，一次把七天份放好','放在每天一定會經過的地方','空了就代表當天做完了'],warn:'放在小孩拿不到的地方'},
+ {id:'grab',n:'長柄拾物夾',p:290,sit:['bend'],room:'door',kw:'拾物夾 長柄',on:['shopee','momo','amazon'],why:'掉落的遙控器、高處的小物，不必彎腰，也不必踮腳。',fit:'彎腰或蹲下不方便、常需要拿高處東西的人',nf:'拿重物或易碎品，超過約 1 公斤就容易滑落。',use:['手握把手，按壓就能夾起東西','夾口對準物品中間再夾','用完掛在門邊，下次找得到'],warn:'不要用來拿刀具或熱的東西'},
+ {id:'lens',n:'LED 閱讀放大鏡',p:590,sit:['read'],room:'living',kw:'LED 放大鏡 閱讀',on:['shopee','pchome','amazon'],why:'報紙、書頁上的小字，在一圈暖光裡重新清晰。',fit:'看報紙、說明書覺得吃力的人',nf:'不能取代配眼鏡；視力突然變差請先看眼科。',use:['按下開關，燈會亮起','鏡面離紙張約 10 公分，慢慢調整到最清楚','不用時鏡面朝下收好，避免陽光直射'],warn:'鏡片不要對著太陽，可能聚光起火'},
+ {id:'ball',n:'手部握力球',p:250,sit:['grip','stiff'],room:'living',kw:'握力球',on:['shopee','momo','pchome','amazon'],why:'看書、聽音樂時握在掌心，讓雙手也有片刻活動。',fit:'想讓雙手多活動的人',nf:'手部有傷、剛開刀或正在復健的人，請先問醫師或治療師。',use:['輕輕握住，慢慢捏緊再放開','累了就休息，不用勉強','兩手輪流用'],warn:'會痛就停下來'},
+ {id:'roll',n:'肩頸按摩滾筒',p:520,sit:['stiff'],room:'living',kw:'按摩滾筒 肩頸',on:['shopee','momo','amazon'],why:'久坐之後，給肩頸幾分鐘的鬆開與呼吸。',fit:'久坐的上班族、常低頭看手機的人',nf:'骨質疏鬆或脊椎有狀況的人不建議使用，請先問醫師。',use:['靠牆站，把滾筒放在背和牆之間','膝蓋微彎，身體慢慢上下移動','每次幾分鐘就好'],warn:'不要直接滾壓脖子前側'},
+ {id:'cup',n:'刻度保溫瓶',p:680,sit:['cold','forget'],room:'kitchen',kw:'刻度 保溫瓶',on:['shopee','momo','pchome','amazon'],why:'瓶身細細的刻度，提醒一天慢慢喝足；散步時帶著剛好。',fit:'常忘記喝水、喜歡喝溫熱飲的人',nf:'裝滿水後偏重，手沒力的人建議選小容量款。',use:['早上裝滿，看刻度知道喝了多少','裝熱水時不要超過最高水位線','每天用溫水和瓶刷清洗'],warn:'剛裝的熱水很燙，先倒出來放涼'},
+ {id:'blanket',n:'可水洗暖腳毯',p:890,sit:['cold'],room:'living',kw:'暖腳毯 可水洗',on:['shopee','momo','pchome'],why:'坐在沙發看電視時，把腳和膝蓋包進一片溫暖裡。',fit:'冬天手腳容易冰冷的人',nf:'插電款不適合對溫度不敏感的人，建議選不插電的毛毯款。',use:['坐下時把腳放進去，蓋到膝蓋','插電款用完一定要拔掉插頭','可拆的布套放進洗衣袋水洗'],warn:'插電款不要整晚開著睡覺'},
+ {id:'opener',n:'省力開瓶開罐器',p:320,sit:['grip'],room:'kitchen',kw:'省力 開罐器 開瓶器',on:['shopee','momo','amazon'],why:'轉不開的瓶蓋、拉不起的罐頭，交給它輕輕一轉。',fit:'手沒什麼力氣、常打不開瓶罐的人',nf:'太大或形狀特殊的瓶蓋，購買前先看尺寸。',use:['把瓶蓋卡進開罐器的凹槽','一手扶瓶身，一手往逆時針方向轉','罐頭拉環用尾端的勾子勾起'],warn:'打開的罐頭邊緣很利，小心割手'}
+];
+const CMAP=Object.fromEntries(CORE.map(c=>[c.id,c]));
+let D=CORE.map(d=>Object.assign({ic:d.id,pl:-1},d,CMAP[d.id]||{}));
+const ROOMS={door:['玄關','出門與回家的地方，彎腰穿鞋、拿鑰匙都在這裡。',[60,265,95,115],[107,330]],living:['客廳','一天待最久的地方，看書、看電視、坐著休息。',[60,150,190,115],[155,215]],bed:['臥室','夜裡起身的第一步，從床邊開始。',[250,150,190,115],[345,215]],kitchen:['廚房','開瓶開罐、裝水倒水，手常用力的地方。',[155,265,95,115],[202,330]],bath:['浴室','最容易滑的地方，多一點防護就多一份安心。',[250,265,190,115],[345,330]]};
+const QZ=[['晚上會起床上廁所嗎？','light'],['家裡浴室或廚房地板容易濕滑嗎？','shoe'],['撿地上的東西或拿高處，會覺得吃力嗎？','grab'],['看報紙、說明書，覺得字太小嗎？','lens'],['打開瓶蓋或罐頭，會覺得費力嗎？','opener'],['冬天手腳容易冰冷嗎？','blanket'],['一天大部分時間都坐著嗎？','roll']];
+const SEASON=[[[12,1,2],'寒流季節','暖腳毯和保溫瓶，陪爸媽過一個暖冬',['blanket','cup']],[[3,4],'春天換季','早晚溫差大，夜裡起身多一盞燈',['light','shoe']],[[5,6],'梅雨季','地板濕滑，浴室廚房多一份防護',['shoe','grab']],[[7,8],'夏日','記得多喝水，散步帶著保溫瓶',['cup','ball']],[[9,10,11],'秋天','天涼好讀書，給眼睛一圈暖光',['lens','roll']]];
+// 盤面：[底色, 陰影色]，物件畫在中央，有底部陰影與受光面
+const PAL=[['#d9d4c6','#7d7462'],['#cfd8cf','#5d6e62'],['#e3d7c5','#7d6a52'],['#d4dbd9','#5d6d6a'],['#e6dccb','#806f56'],['#d3ddd7','#5a6f64'],['#ddd2c4','#76675a'],['#e4d6cc','#7f6656']];
+const PLATE={light:['#d9d4c6','#7d7462'],shoe:['#cfd8cf','#5d6e62'],box:['#e3d7c5','#7d6a52'],grab:['#d4dbd9','#5d6d6a'],lens:['#e6dccb','#806f56'],ball:['#d3ddd7','#5a6f64'],roll:['#ddd2c4','#76675a'],cup:['#d7dcd5','#5e6a62'],blanket:['#e4d6cc','#7f6656'],opener:['#d6dad2','#5f685e']};
+const OBJ={
+ light:'<path d="M200 180a60 60 0 0 0-36 108v34h72v-34a60 60 0 0 0-36-108z" fill="#fbf8f1"/><path d="M220 186a60 60 0 0 1 16 102v34h-18v-34a60 60 0 0 0-14-102z" fill="#e7e0d2"/><rect x="164" y="322" width="72" height="62" rx="6" fill="#3a3f3e"/><ellipse cx="200" cy="250" rx="80" ry="70" fill="#fff5d8" opacity=".35"/>',
+ shoe:'<path d="M96 360c0-40 16-86 44-86 12 24 40 32 66 36l64 12c22 4 34 18 34 34v14H96z" fill="#f4efe4"/><path d="M96 368h208v16H96z" fill="#3a3f3e"/><path d="M140 274c12 24 40 32 66 36" stroke="#2e7a72" stroke-width="5" fill="none"/><path d="M270 322c22 4 34 18 34 34v12h-20c0-20-8-36-14-46z" fill="#ddd5c6"/>',
+ box:'<rect x="92" y="300" width="216" height="84" rx="8" fill="#f6f2ea"/><rect x="92" y="300" width="216" height="16" rx="6" fill="#2e7a72"/><path d="M123 316v68M154 316v68M185 316v68M216 316v68M247 316v68M278 316v68" stroke="#ddd5c6" stroke-width="3"/><rect x="290" y="316" width="18" height="68" fill="#e4dccd"/>',
+ grab:'<path d="M130 384L270 196" stroke="#f4efe4" stroke-width="14" stroke-linecap="round"/><path d="M270 196l30-20M270 196l34 4" stroke="#3a3f3e" stroke-width="9" stroke-linecap="round"/><rect x="108" y="350" width="44" height="26" rx="6" fill="#2e7a72" transform="rotate(-53 130 363)"/>',
+ lens:'<circle cx="186" cy="270" r="70" fill="#f8f5ee" opacity=".6"/><circle cx="186" cy="270" r="70" fill="none" stroke="#3a3f3e" stroke-width="12"/><path d="M236 320l64 64" stroke="#2e7a72" stroke-width="20" stroke-linecap="round"/><path d="M150 240a44 44 0 0 1 34-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>',
+ ball:'<circle cx="200" cy="310" r="76" fill="#f4efe4"/><path d="M200 234a76 76 0 0 1 0 152a60 76 0 0 0 0-152z" fill="#e0d8c9"/><path d="M128 290c46 16 98 16 144 0M128 334c46-16 98-16 144 0" stroke="#2e7a72" stroke-width="4" fill="none"/>',
+ roll:'<rect x="70" y="318" width="260" height="66" rx="33" fill="#f4efe4"/><rect x="70" y="352" width="260" height="32" rx="16" fill="#e0d8c9"/><path d="M118 318v66M166 318v66M214 318v66M262 318v66" stroke="#2e7a72" stroke-width="4"/>',
+ cup:'<rect x="160" y="196" width="80" height="188" rx="18" fill="#f6f2ea"/><rect x="214" y="196" width="26" height="188" rx="12" fill="#e2dacb"/><rect x="160" y="196" width="80" height="30" rx="12" fill="#2e7a72"/><path d="M176 260h14M176 290h22M176 320h14M176 350h22" stroke="#9aa39d" stroke-width="3"/>',
+ blanket:'<path d="M84 300c0-20 20-30 40-30h152c20 0 40 10 40 30v84H84z" fill="#f4ede2"/><path d="M84 330h232M84 356h232" stroke="#e2d5c4" stroke-width="6"/><path d="M276 270c20 0 40 10 40 30v84h-26v-84c0-16-6-24-14-30z" fill="#e1d4c2"/><path d="M84 384h232" stroke="#2e7a72" stroke-width="8"/>',
+ clock:'<rect x="110" y="236" width="180" height="148" rx="18" fill="#f6f2ea"/><rect x="250" y="236" width="40" height="148" rx="14" fill="#e2dacb"/><rect x="132" y="262" width="118" height="70" rx="6" fill="#2f3433"/><path d="M152 282h22v30h-22zM188 282h22v30h-22zM222 282h18" stroke="#9fe0d6" stroke-width="5" fill="none"/><circle cx="150" cy="356" r="8" fill="#2e7a72"/><circle cx="178" cy="356" r="8" fill="#e99559"/>',
+ bag:'<path d="M150 250c0-40 100-40 100 0" stroke="#3a3f3e" stroke-width="10" fill="none"/><path d="M110 260h180l-14 124H124z" fill="#f4efe4"/><path d="M262 260h28l-14 124h-26z" fill="#e0d6c6"/><rect x="110" y="290" width="180" height="16" fill="#2e7a72"/>',
+ pillow:'<path d="M70 320c0-34 30-50 60-50h140c30 0 60 16 60 50s-30 64-60 64H130c-30 0-60-30-60-64z" fill="#f7f3eb"/><path d="M270 270c30 0 60 16 60 50s-30 64-60 64h-20c26-8 44-34 44-64s-12-44-24-50z" fill="#e6ddcf"/><path d="M120 330c40 10 120 10 160 0" stroke="#2e7a72" stroke-width="3" fill="none"/>',
+ mat:'<path d="M70 360l60-60h200l-60 60z" fill="#f4efe4"/><path d="M70 360h200v20H70z" fill="#ddd2c1"/><path d="M270 360l60-60v20l-60 60z" fill="#c9bea9"/><path d="M110 344h150M130 326h150M150 312h140" stroke="#2e7a72" stroke-width="3"/>',
+ opener:'<circle cx="200" cy="300" r="64" fill="#f4efe4"/><circle cx="200" cy="300" r="34" fill="#3a3f3e"/><circle cx="200" cy="300" r="22" fill="#d6dad2"/><rect x="250" y="286" width="90" height="28" rx="14" fill="#2e7a72"/><path d="M228 252a64 64 0 0 1 30 30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>'
+};
+const pic=d=>{if(d.img)return `<img src="${esc(d.img)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;const c=d.pl>=0?PAL[d.pl]:(PLATE[d.id]||PAL[0]);return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="${c[0]}"/><rect y="384" width="400" height="116" fill="${c[1]}" opacity=".18"/><path d="M0 0L170 0 400 330 400 500z" fill="#fff" opacity=".13"/><ellipse cx="200" cy="392" rx="96" ry="12" fill="${c[1]}" opacity=".35"/>${OBJ[d.ic]||OBJ.box}</svg>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let byId={};
+const nt=n=>'NT$'+n.toLocaleString('en-US');
+const lineURL=t=>'https://line.me/R/msg/text/?'+encodeURIComponent(t);
+const arrow='<svg viewBox="0 0 22 10" width="22" height="10" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>';
+
+/* 大字模式 */
+const setBig=on=>{document.documentElement.classList.toggle('big',on);$('bigT').setAttribute('aria-pressed',on);try{localStorage.setItem('shj-big',on?'1':'')}catch(e){}};
+try{if(localStorage.getItem('shj-big'))setBig(true)}catch(e){}
+$('bigT').onclick=()=>setBig(!document.documentElement.classList.contains('big'));
+
+/* 季節提醒 */
+function renderSeason(){
+ const m=new Date().getMonth()+1,se=SEASON.find(s=>s[0].includes(m)),names=se[3].filter(i=>byId[i]).map(i=>esc(byId[i].n));
+ $('season').innerHTML=`<b>${se[1]}</b>${se[2]}${names.length?'・推薦 '+names.join('、'):''}<button id="seaBtn">加入 LINE 收季節提醒</button>`;
+ $('seaBtn').onclick=()=>{location.href=LINE_OA};
+ $('trialLine').href=LINE_OA;
+}
+
+/* 情境找物 */
+let sit='all',shown=12,q='';
+function renderSits(){$('sits').innerHTML=[['all','全部選物'],['own','昇活家自製'],...SITS].map(([k,v])=>`<button class="sit" data-s="${k}" aria-pressed="${sit===k}">${v}</button>`).join('')}
+function renderGrid(){
+ renderSits();
+ const qq=q.trim().toLowerCase();
+ const all=D.filter(d=>(sit==='all'||(sit==='own'?d.own:d.sit.includes(sit)))&&(!qq||(d.n+d.why+d.fit).toLowerCase().includes(qq)));
+ const list=all.slice(0,shown);
+ $('count').textContent=`共 ${all.length} 件選物`;
+ $('moreWrap').hidden=all.length<=shown;
+ $('moreBtn').textContent=`再看 ${Math.min(12,all.length-shown)} 件（還有 ${all.length-shown} 件）`;
+ $('grid').innerHTML=list.map((d,i)=>`<article class="card"><button class="pic" data-d="${d.id}" aria-label="查看 ${esc(d.n)}">${pic(d)}</button><div class="meta"><span class="num">No.${String(i+1).padStart(2,'0')}${d.own?'<span class="own">昇活家自製</span>':''}</span><span>${nt(d.p)}</span></div><h3>${esc(d.n)}</h3><p class="why">${esc(d.why)}</p><p class="nf"${d.nf?'':' style="border:0"'}>${d.nf?'不適合：'+esc(d.nf):''}</p><button class="more" data-d="${d.id}">看選物理由與購買 ${arrow}</button></article>`).join('')||'<div class="empty">這個情境的選物準備中。</div>';
+}
+$('sits').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sit=b.dataset.s;shown=12;renderGrid()}};
+$('moreBtn').onclick=()=>{shown+=12;renderGrid()};
+$('gq').addEventListener('input',e=>{q=e.target.value;shown=12;renderGrid()});
+$('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(b)openItem(b.dataset.d)};
+
+/* 商品詳情 */
+const dlg=$('dlg');
+function shareText(d,to){return (to==='p'?'爸媽，我看到這個覺得很適合你們：':'我看到一個東西覺得不錯，幫我看看：')+`\n${d.n}\n${d.why}\n${SITE}/#${d.id}`}
+function openItem(id){
+ const d=byId[id];if(!d)return;
+ $('dlgBody').innerHTML=`<div class="dlg"><div class="pic">${pic(d)}</div><div class="db">
+  ${d.own?'<span class="own" style="margin:0 0 6px">昇活家自製</span><br>':''}<span class="num" style="color:var(--teal);font-size:1.1rem">售價 ${nt(d.p)}</span><h2>${esc(d.n)}</h2><p>${esc(d.why)}</p>
+  ${d.fit?`<h4>適合</h4><p>${esc(d.fit)}</p>`:''}${d.nf?`<h4>不適合</h4><p class="nfx">${esc(d.nf)}</p>`:''}
+  <h4>選擇你習慣的平台購買</h4><div class="buy">${d.on.map(k=>`<a href="${esc((d.links&&d.links[k])||PLAT[k][1](d.kw))}" target="_blank" rel="noopener sponsored"><span>昇活家・${PLAT[k][0]}賣場</span>${arrow}</a>`).join('')}</div><p style="font-size:.85rem;margin-top:8px">${d.own?'昇活家自己設計製作。':''}每個平台都是昇活家官方賣場，由我們出貨與提供售後服務。</p>
+  <div class="row"><a class="btn line" href="${esc(lineURL(shareText(d,'p')))}" target="_blank" rel="noopener">傳給爸媽</a><a class="btn line" href="${esc(lineURL(shareText(d,'k')))}" target="_blank" rel="noopener">傳給孩子</a>${d.use&&d.use.length?'<button class="btn ghost" id="ucBtn">大字使用卡</button>':''}</div>
+ </div></div>`;
+ if($('ucBtn'))$('ucBtn').onclick=()=>useCard(d);
+ if(!dlg.open)dlg.showModal();
+}
+function useCard(d){
+ $('dlgBody').innerHTML=`<div class="db" style="max-width:640px;margin:0 auto"><div class="ucard"><h2>${esc(d.n)}</h2><ol>${d.use.map(u=>`<li>${esc(u)}</li>`).join('')}</ol><div class="warn">注意：${esc(d.warn)}</div><div style="font-size:.9rem;margin-top:14px;color:#557">昇活家 SHO LIFE 選物使用卡</div></div>
+ <p style="margin-top:14px;font-size:.9rem">截圖存在手機相簿，或傳給家人，隨時拿出來看。</p>
+ <div class="row"><a class="btn line" href="${esc(lineURL(`【${d.n}】使用方式\n`+d.use.map((u,i)=>`${i+1}. ${u}`).join('\n')+`\n注意：${d.warn}`))}" target="_blank" rel="noopener">用 LINE 傳使用方式</a><button class="btn ghost" id="ucBack">返回</button></div></div>`;
+ $('ucBack').onclick=()=>openItem(d.id);
+}
+$('dlgX').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{if(location.hash&&byId[location.hash.slice(1)])history.replaceState(null,'',location.pathname+location.search)});
+const fromHash=()=>{const h=location.hash.slice(1);if(byId[h])openItem(h)};
+addEventListener('hashchange',fromHash);
+
+/* 逛一間家 */
+let room='bed';
+const svg=$('houseSvg'),NS='http://www.w3.org/2000/svg';
+for(const [k,[name,,r,t]] of Object.entries(ROOMS)){
+ const g=document.createElementNS(NS,'g');g.setAttribute('class','room');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',name);g.dataset.r=k;
+ g.innerHTML=`<rect class="hit" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}"/><text x="${t[0]}" y="${t[1]+(k==='living'||k==='bed'?42:36)}" text-anchor="middle">${name}</text>`;
+ svg.appendChild(g);
+}
+function renderRoom(){
+ svg.querySelectorAll('.room').forEach(g=>g.classList.toggle('on',g.dataset.r===room));
+ const [name,desc]=ROOMS[room],all=D.filter(d=>d.room===room),items=all.slice(0,8);
+ $('roomPanel').innerHTML=`<h3>${name}</h3><p>${desc}　共 ${all.length} 件</p><ul>${items.map(d=>`<li><button data-d="${d.id}"><span>${esc(d.n)}</span><span>${arrow}</span></button></li>`).join('')}</ul>`;
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.room');if(g){room=g.dataset.r;renderRoom()}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.room');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();room=g.dataset.r;renderRoom()}});
+$('roomPanel').onclick=e=>{const b=e.target.closest('[data-d]');if(b)openItem(b.dataset.d)};
+
+/* 安心檢查 */
+const ans={};
+function renderQuiz(){
+ $('quiz').innerHTML=QZ.map(([q],i)=>`<div class="q"><span>${i+1}. ${q}</span><div class="yn" role="group" aria-label="${q}"><button data-q="${i}" data-a="1" aria-pressed="${ans[i]===1}">是</button><button data-q="${i}" data-a="0" aria-pressed="${ans[i]===0}">否</button></div></div>`).join('')+`<div class="row"><button class="btn ghost" id="qReset">重新填寫</button></div>`;
+ $('qReset').onclick=()=>{for(const k in ans)delete ans[k];renderQuiz()};
+ const done=Object.keys(ans).length,yes=QZ.filter((q,i)=>ans[i]===1).map(q=>byId[q[1]]).filter(Boolean);
+ if(!done){$('quizRes').innerHTML='<h3>你的專屬清單</h3><p class="hint">回答左邊的問題，清單會在這裡出現。</p>';return}
+ const txt='爸媽家安心檢查結果，建議可以準備：\n'+(yes.length?yes.map((d,i)=>`${i+1}. ${d.n}`).join('\n'):'目前狀況都很好！')+`\n看看選物：${SITE}`;
+ $('quizRes').innerHTML=`<h3>你的專屬清單</h3><p class="hint">已回答 ${done} / ${QZ.length} 題</p>${yes.length?`<ol>${yes.map(d=>`<li><button data-d="${d.id}">${esc(d.n)}</button> <span class="hint">${nt(d.p)}</span></li>`).join('')}</ol>`:'<p>目前看起來都很好，維持現在的生活習慣就很棒。</p>'}<div class="row"><a class="btn line" href="${esc(lineURL(txt))}" target="_blank" rel="noopener">用 LINE 傳給家人</a></div>`;
+}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){ans[b.dataset.q]=+b.dataset.a;renderQuiz()}});
+$('quizRes').onclick=e=>{const b=e.target.closest('[data-d]');if(b)openItem(b.dataset.d)};
+
+/* 送禮清單 */
+const G={who:'parents',bud:1000,occ:'newyear'};
+const WHO=[['parents','爸媽'],['elder','長輩朋友'],['self','自己']],BUD=[[500,'NT$500 內'],[1000,'NT$1,000 內'],[2000,'NT$2,000 內']],OCC=[['newyear','過年'],['mom','母親節'],['dad','父親節'],['any','平常日']];
+const PRI={parents:['light','blanket','lens','opener','shoe','cup','grab','box','ball','roll'],elder:['lens','blanket','cup','light','opener','ball','box','grab','shoe','roll'],self:['roll','cup','ball','light','blanket','lens','box','opener','grab','shoe']};
+const MSG={newyear:'新的一年，願你每天都過得自在舒服。',mom:'媽，謝謝你一直照顧我們，這次換我照顧你。',dad:'爸，謝謝你，希望這些小東西讓你的日子更舒服。',any:'沒什麼特別的日子，只是想到你。'};
+function renderGift(){
+ const mk=(id,arr,key)=>{$(id).innerHTML=arr.map(([k,v])=>`<button data-k="${key}" data-v="${k}" aria-pressed="${G[key]==k}">${v}</button>`).join('')};
+ mk('gWho',WHO,'who');mk('gBud',BUD,'bud');mk('gOcc',OCC,'occ');
+ let sum=0;const pick=[];for(const id of PRI[G.who]){const d=byId[id];if(!d)continue;if(sum+d.p<=G.bud&&pick.length<4){pick.push(d);sum+=d.p}}
+ const msg=G.who==='self'?'辛苦了，這是給自己的小獎勵。':MSG[G.occ];
+ const txt=`昇活家送禮清單（預算 ${nt(G.bud)}）\n`+pick.map(d=>`・${d.n} ${nt(d.p)}`).join('\n')+`\n合計 ${nt(sum)}\n\n卡片：${msg}`;
+ $('giftRes').innerHTML=`<h3>為你配好的清單</h3><ol>${pick.map(d=>`<li><button data-d="${d.id}">${esc(d.n)}</button> <span class="hint">${nt(d.p)}</span></li>`).join('')}</ol><div class="total"><span>合計</span><span>${nt(sum)}</span></div><h3 style="margin-top:22px">卡片上可以寫</h3><p class="cardmsg">${esc(msg)}</p><div class="row"><a class="btn line" href="${esc(lineURL(txt))}" target="_blank" rel="noopener">用 LINE 傳清單</a><button class="btn ghost" id="gCopy">複製清單</button></div><p class="status" id="gStat"></p>`;
+ $('gCopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('gStat').textContent='已複製，可以貼到任何地方。'}catch(e){$('gStat').textContent='這裡無法自動複製，請改用 LINE 傳送。'}};
+}
+document.querySelector('#gift .panel').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;G[k]=k==='bud'?+b.dataset.v:b.dataset.v;renderGift()});
+$('giftRes').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)openItem(b.dataset.d)});
+
+/* 許願池 */
+const wl=$('wList'),ws=$('wStatus');
+const showW=arr=>{wl.innerHTML=arr.length?arr.map(w=>`<li>${esc(w.text)}<small>${esc(w.name||'匿名')}・${esc(w.date||'')}</small>${w.reply?`<small style="color:#f3c39b">昇活家回覆：${esc(w.reply)}</small>`:''}</li>`).join(''):'<li style="color:#c9d9d5">還沒有願望，成為第一個許願的人吧。</li>'};
+showW([]);
+async function loadApiWishes(){try{const r=await fetch(API_URL+'/wishes');const j=await r.json();showW(j.wishes||[])}catch(e){ws.textContent='許願池暫時無法讀取。'}}
+loadApiWishes();
+$('wSend').onclick=async()=>{
+ const text=$('wText').value.trim(),name=$('wName').value.trim();
+ if(!text){ws.textContent='先寫下你的困擾喔。';return}
+  $('wSend').disabled=true;ws.textContent='送出中…';
+  try{const r=await fetch(API_URL+'/wishes',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,name,website:$('wHp').value})});const j=await r.json();if(!j.ok){ws.textContent=j.error||'送出失敗，請稍後再試。';$('wSend').disabled=false;return}$('wText').value='';ws.textContent='收到了！我們看過後會公開在這裡。'}catch(e){ws.textContent='送出失敗，請稍後再試。'}
+  $('wSend').disabled=false;
+};
+
+async function boot(){
+ if(API_URL){
+  try{const r=await fetch(API_URL+'/products');const j=await r.json();
+   if(j.products&&j.products.length)D=j.products;
+   const st=j.settings||{};if(/^https:\/\//.test(st.line_oa||''))LINE_OA=st.line_oa;if(/^https:\/\//.test(st.site_url||''))SITE=st.site_url;
+  }catch(e){}
+ }
+ byId=Object.fromEntries(D.map(d=>[d.id,d]));
+ renderSeason();renderGrid();renderRoom();renderQuiz();renderGift();fromHash();
+}
+boot();
+}
+</script>
+</body>
+</html>
