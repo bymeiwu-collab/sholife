@@ -88,6 +88,7 @@ function openDr(p){
    <div><span class="btn ghost file" role="button">上傳商品照片<input type="file" id="upf" accept="image/jpeg,image/png,image/webp" aria-label="上傳商品照片"></span>
    <div style="font-size:12px;color:var(--soft);margin-top:6px">JPG／PNG／WebP，5 MB 以內。沒有照片時網站會顯示插圖。</div>
    ${edit.image?'<button class="link" id="uprm">移除照片</button>':''}</div></div>
+  <label class="f">或貼上照片網址（例如賣場商品頁的圖片網址，https:// 開頭）<input type="url" id="imgUrl" value="${esc(edit.image&&edit.image.startsWith('https://')?edit.image:'')}" placeholder="https://"></label>
   <div class="grid2">
   ${F('name','名稱','text','full')}
   ${F('price','售價（NT$）','number')}${F('sort','排序（數字小的排前面）','number')}
@@ -113,6 +114,7 @@ function openDr(p){
  $('sitc').onclick=e=>{const b=e.target.closest('[data-s]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
  $('palc').onclick=e=>{const b=e.target.closest('[data-p]');if(b)$('palc').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
  $('upf').onchange=upload;
+ $('imgUrl').oninput=e=>{const v=e.target.value.trim();edit.image=v;$('upv').src=v;$('upv').style.visibility=v?'visible':'hidden'};
  if($('uprm'))$('uprm').onclick=()=>{edit.image='';$('upv').style.visibility='hidden';$('uprm').remove()};
  $('ds').onclick=save;if($('ddel'))$('ddel').onclick=del;
  $('dr').querySelector('[data-f="name"]').focus();
