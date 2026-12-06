@@ -5,7 +5,7 @@ pages_build_output_dir = "./public"
 [[d1_databases]]
 binding = "DB"
 database_name = "sholife"
-database_id = "請貼上 wrangler d1 create 給的 database_id"
+database_id = "d6b6e359-46c0-49e2-8570-56703ca3a30c"
 
 # 想用後台上傳照片時，啟用 R2 後把下面三行前面的 # 拿掉
 # [[r2_buckets]]
