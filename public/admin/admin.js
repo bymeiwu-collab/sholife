@@ -19,27 +19,30 @@ async function api(path,opt={}){
  if(!r.ok||data.ok===false)throw new Error(data.error||('錯誤 '+r.status));
  return data;
 }
-let S={products:[],wishes:[],settings:{},user:''},tab='products',q='',flt='all',sitF='',edit=null;
+let S={products:[],wishes:[],settings:{},user:'',trials:[],bundles:[]},tab='products',q='',flt='all',sitF='',edit=null;
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)};
 const linkCount=p=>PL.filter(([k])=>String(p['link_'+k]||'').startsWith('https://')).length;
 
 async function load(){
  app.innerHTML='<div class="empty">讀取中…</div>';
  try{
-  const [a,b,c]=await Promise.all([api('products'),api('wishes'),api('settings')]);
-  S={products:a.products,wishes:b.wishes,settings:c.settings,user:c.user};shell();
+  const [a,b,c,t,bd]=await Promise.all([api('products'),api('wishes'),api('settings'),api('trials'),api('bundles')]);
+  S={products:a.products,wishes:b.wishes,settings:c.settings,user:c.user,trials:t.trials,bundles:bd.bundles};shell();
  }catch(e){app.innerHTML=`<div class="login"><h1>昇活家後台</h1><p class="err">${esc(e.message)}</p><button class="btn" onclick="location.reload()">重新整理</button></div>`}
 }
 function shell(){
  const nw=S.wishes.filter(w=>w.status==='新願望').length;
  app.innerHTML=`<header><b>昇活家後台</b><span class="user hide-m">${esc(S.user)}</span><div class="tabs" role="tablist">
   <button role="tab" data-t="products" aria-selected="${tab==='products'}">商品</button>
+  <button role="tab" data-t="bundles" aria-selected="${tab==='bundles'}">組合</button>
+  <button role="tab" data-t="trials" aria-selected="${tab==='trials'}">試用紀錄</button>
   <button role="tab" data-t="wishes" aria-selected="${tab==='wishes'}">許願池${nw?` (${nw})`:''}</button>
+  <button role="tab" data-t="stats" aria-selected="${tab==='stats'}">數據</button>
   <button role="tab" data-t="settings" aria-selected="${tab==='settings'}">設定</button></div></header><main id="main"></main>
   <div class="ov" id="ov"></div><aside class="drawer" id="dr" aria-label="編輯商品"></aside>`;
  app.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;shell()}};
  $('ov').onclick=closeDr;
- ({products:viewProducts,wishes:viewWishes,settings:viewSettings})[tab]();
+ ({products:viewProducts,bundles:viewBundles,trials:viewTrials,wishes:viewWishes,stats:viewStats,settings:viewSettings})[tab]();
 }
 
 /* ---------- 商品 ---------- */
@@ -99,7 +102,9 @@ function openDr(p){
   </div>
   <h3 class="sec">選物內容</h3><div class="grid2">
   ${T('why','選物理由')}${T('fit','適合誰')}${T('not_fit','不適合誰','昇活家的特色，請誠實寫')}
+  ${T('story','選物故事（選填，自製商品特別推薦寫）')}
   ${T('steps','大字使用卡：使用步驟','一行一個步驟')}${F('warn','注意事項','text','full')}
+  ${F('video','示範影片網址（選填，例如 YouTube）','url','full','https://')}
   </div>
   <h3 class="sec">昇活家賣場連結</h3><div class="grid2">
   ${PL.map(([k,l])=>F('link_'+k,`${l}（沒有在這個平台賣就留空）`,'url','full','https://')).join('')}
@@ -107,6 +112,7 @@ function openDr(p){
   </div>
   <label class="f" style="flex-direction:row;align-items:center;gap:10px;color:var(--ink)"><span class="sw"><input type="checkbox" data-f="own" ${edit.own?'checked':''}><span></span></span>昇活家自製商品</label>
   <label class="f" style="flex-direction:row;align-items:center;gap:10px;color:var(--ink)"><span class="sw"><input type="checkbox" data-f="active" ${edit.active?'checked':''}><span></span></span>上架顯示在網站上</label>
+  ${p.id?`<h3 class="sec">包裝 QR code</h3><div class="qr"><img id="qrImg" alt="QR code"><div><div style="font-size:13px;color:var(--soft);margin-bottom:8px;word-break:break-all">${esc(qrURL(p.id))}</div><a class="btn ghost" id="qrDl" download="sholife-${esc(p.id)}-qr.png" style="display:inline-flex;align-items:center;text-decoration:none">下載 QR code</a><div style="font-size:12px;color:var(--soft);margin-top:6px">印在包裝上，客人掃了直接看到大字使用卡和「問我們」按鈕。</div></div></div>`:''}
   <div class="err" id="derr"></div></div>
  <div class="df">${p.id?'<button class="btn danger" id="ddel">刪除</button>':''}<button class="btn ghost" id="dc">取消</button><button class="btn" id="ds">儲存</button></div>`;
  $('ov').classList.add('on');$('dr').classList.add('on');
@@ -117,6 +123,7 @@ function openDr(p){
  $('imgUrl').oninput=e=>{const v=e.target.value.trim();edit.image=v;$('upv').src=v;$('upv').style.visibility=v?'visible':'hidden'};
  if($('uprm'))$('uprm').onclick=()=>{edit.image='';$('upv').style.visibility='hidden';$('uprm').remove()};
  $('ds').onclick=save;if($('ddel'))$('ddel').onclick=del;
+ if(p.id)drawQR(p.id);
  $('dr').querySelector('[data-f="name"]').focus();
 }
 function closeDr(){$('ov').classList.remove('on');$('dr').classList.remove('on');edit=null}
@@ -187,6 +194,80 @@ function viewSettings(){
  $('csvf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('cerr').textContent='匯入中…';
   try{const r=await api('import',{method:'POST',body:await f.text(),headers:{'content-type':'text/csv'}});$('cerr').textContent='';toast(`已匯入 ${r.count} 件商品`);S.products=(await api('products')).products}
   catch(err){$('cerr').textContent=err.message}e.target.value=''};
+}
+
+/* ---------- QR ---------- */
+function qrURL(id){const base=(S.settings.site_url||location.origin).replace(/\/$/,'');return base+'/p/'+encodeURIComponent(id)+'?from=qr'}
+function drawQR(id){
+ if(typeof qrcode==='undefined'){$('qrImg').alt='QR 產生器載入失敗';return}
+ const q=qrcode(0,'M');q.addData(qrURL(id));q.make();
+ const n=q.getModuleCount(),cell=12,m=4*cell,c=document.createElement('canvas');c.width=c.height=n*cell+2*m;
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#1d2122';
+ for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(m+k*cell,m+r*cell,cell,cell);
+ const url=c.toDataURL('image/png');$('qrImg').src=url;$('qrDl').href=url;
+}
+
+/* ---------- 情境組合 ---------- */
+function viewBundles(){
+ const B=S.bundles;
+ $('main').innerHTML=`<div class="bar"><span style="color:var(--soft);flex:1">網站「情境組合」區塊顯示的整組推薦。商品 id 用逗號分隔，可以在商品列表的編輯畫面看到 id。</span><button class="btn" id="badd">＋ 新增組合</button></div>
+ <div class="cards">${B.map(b=>`<div class="box"><h3>${esc(b.name)}${b.active?'':'（未上架）'}</h3><p style="color:var(--soft);margin:0 0 8px">${esc(b.intro)}</p><p style="font-size:13px;margin:0 0 12px">${String(b.items).split(',').map(i=>{const p=S.products.find(x=>x.id===i);return esc(p?p.name:i+'（找不到）')}).join('、')}</p><button class="link" data-be="${esc(b.id)}">編輯</button></div>`).join('')||'<div class="empty">還沒有組合</div>'}</div><div id="bform"></div>`;
+ $('badd').onclick=()=>bundleForm({active:1,items:''});
+ $('main').querySelectorAll('[data-be]').forEach(x=>x.onclick=()=>bundleForm(B.find(b=>b.id===x.dataset.be)));
+}
+function bundleForm(b){
+ $('bform').innerHTML=`<div class="box" style="margin-top:20px;max-width:640px"><h3>${b.id?'編輯組合':'新增組合'}</h3>
+ <label class="f">名稱<input id="bn" value="${esc(b.name||'')}"></label><label class="f">說明<textarea id="bi">${esc(b.intro||'')}</textarea></label>
+ <label class="f">商品 id（逗號分隔，最多 8 件）<input id="bit" value="${esc(b.items||'')}" placeholder="light,shoe,b01"></label>
+ <label class="f">排序<input id="bs" type="number" value="${esc(b.sort??999)}"></label>
+ <label class="f" style="flex-direction:row;align-items:center;gap:10px;color:var(--ink)"><span class="sw"><input type="checkbox" id="ba" ${b.active?'checked':''}><span></span></span>上架</label>
+ <div class="err" id="berr"></div><div style="display:flex;gap:8px;flex-wrap:wrap">${b.id?'<button class="btn danger" id="bdel">刪除</button>':''}<button class="btn" id="bsave">儲存</button></div></div>`;
+ $('bform').scrollIntoView({behavior:'smooth'});
+ $('bsave').onclick=async()=>{try{const r=await api('bundles',{method:'POST',json:{id:b.id,name:$('bn').value,intro:$('bi').value,items:$('bit').value,sort:$('bs').value,active:$('ba').checked}});S.bundles=(await api('bundles')).bundles;viewBundles();toast('已儲存')}catch(e){$('berr').textContent=e.message}};
+ if($('bdel'))$('bdel').onclick=async()=>{if($('bdel').dataset.c!=='1'){$('bdel').dataset.c='1';$('bdel').textContent='確定刪除？';return}try{await api('bundles/'+encodeURIComponent(b.id),{method:'DELETE'});S.bundles=S.bundles.filter(x=>x.id!==b.id);viewBundles();toast('已刪除')}catch(e){$('berr').textContent=e.message}};
+}
+
+/* ---------- 試用紀錄 ---------- */
+function viewTrials(){
+ const T=S.trials;
+ $('main').innerHTML=`<div class="bar"><span style="color:var(--soft);flex:1">真人試用的結果。打開「公開」才會顯示在網站的商品頁和「真人試用」區塊。</span><button class="btn" id="tadd">＋ 新增試用紀錄</button></div>
+ <table><thead><tr><th>公開</th><th>商品</th><th>試用者</th><th class="hide-m">日期</th><th></th></tr></thead><tbody>${T.map(t=>`<tr><td>${t.public?'公開':'—'}</td><td>${esc(t.product_name||t.product_id)}</td><td>${esc(t.tester)}</td><td class="hide-m">${esc(t.tried_on)}</td><td><button class="link" data-te="${esc(t.id)}">編輯</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">還沒有試用紀錄</td></tr>'}</tbody></table><div id="tform"></div>`;
+ $('tadd').onclick=()=>trialForm({});
+ $('main').querySelectorAll('[data-te]').forEach(x=>x.onclick=()=>trialForm(T.find(t=>t.id===x.dataset.te)));
+}
+function trialForm(t){
+ const F=(k,l,ph='')=>`<label class="f">${l}<textarea id="t_${k}" placeholder="${esc(ph)}">${esc(t[k]||'')}</textarea></label>`;
+ $('tform').innerHTML=`<div class="box" style="margin-top:20px;max-width:720px"><h3>${t.id?'編輯試用紀錄':'新增試用紀錄'}</h3>
+ <label class="f">商品<select id="t_product_id">${S.products.map(p=>`<option value="${esc(p.id)}" ${p.id===t.product_id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
+ <div class="grid2"><label class="f">試用者（暱稱與年齡層）<input id="t_tester" value="${esc(t.tester||'')}" placeholder="例如：林媽媽，72 歲"></label><label class="f">試用期間<input id="t_tried_on" value="${esc(t.tried_on||'')}" placeholder="例如：2026 年 12 月，兩週"></label></div>
+ ${F('grip','拿得穩嗎','重量、握感、手小或手沒力時好不好拿')}${F('readable','看得懂嗎','不看說明，第一次能不能自己用')}${F('keep_using','用得久嗎','用滿兩週後，還會不會繼續用')}${F('not_fit','不適合誰','試用中發現的限制')}${F('note','其他')}
+ <label class="f" style="flex-direction:row;align-items:center;gap:10px;color:var(--ink)"><span class="sw"><input type="checkbox" id="t_public" ${t.public?'checked':''}><span></span></span>公開在網站上（請先取得試用者同意）</label>
+ <div class="err" id="terr"></div><div style="display:flex;gap:8px;flex-wrap:wrap">${t.id?'<button class="btn danger" id="tdel">刪除</button>':''}<button class="btn" id="tsave">儲存</button></div></div>`;
+ $('tform').scrollIntoView({behavior:'smooth'});
+ $('tsave').onclick=async()=>{const b={id:t.id};['product_id','tester','tried_on','grip','readable','keep_using','not_fit','note'].forEach(k=>b[k]=$('t_'+k).value);b.public=$('t_public').checked;
+  try{await api('trials',{method:'POST',json:b});S.trials=(await api('trials')).trials;viewTrials();toast('已儲存')}catch(e){$('terr').textContent=e.message}};
+ if($('tdel'))$('tdel').onclick=async()=>{if($('tdel').dataset.c!=='1'){$('tdel').dataset.c='1';$('tdel').textContent='確定刪除？';return}try{await api('trials/'+encodeURIComponent(t.id),{method:'DELETE'});S.trials=S.trials.filter(x=>x.id!==t.id);viewTrials();toast('已刪除')}catch(e){$('terr').textContent=e.message}};
+}
+
+/* ---------- 數據 ---------- */
+let statDays=30;
+async function viewStats(){
+ $('main').innerHTML='<div class="empty">讀取中…</div>';
+ let d;try{d=await api('stats?days='+statDays)}catch(e){$('main').innerHTML=`<div class="empty">${esc(e.message)}</div>`;return}
+ const T=d.totals||{},PN={shopee:'蝦皮',momo:'momo',pchome:'PChome',amazon:'Amazon'};
+ const bars=(rows,label,val='n')=>{const mx=Math.max(1,...rows.map(r=>r[val]));return rows.length?`<div class="bars">${rows.map(r=>`<div class="bar2"><span>${esc(label(r))}</span><i style="width:${Math.round(r[val]/mx*100)}%"></i><span>${r[val]}</span></div>`).join('')}</div>`:'<p style="color:var(--soft)">還沒有資料</p>'};
+ const days=[];for(let i=d.days-1;i>=0;i--){const t=new Date(Date.now()+8*3600e3-i*864e5).toISOString().slice(0,10);const r=d.daily.find(x=>x.day===t);days.push({day:t,views:r?r.views:0})}
+ const mxv=Math.max(1,...days.map(x=>x.views));
+ $('main').innerHTML=`<div class="bar"><select id="sd" aria-label="期間"><option value="7">最近 7 天</option><option value="30">最近 30 天</option><option value="90">最近 90 天</option></select><span style="color:var(--soft)">只統計每天的次數，不記錄個人資料。</span></div>
+ <div class="stats"><span><b>${T.view||0}</b>次看商品</span><span><b>${T.buy||0}</b>次點購買</span><span><b>${T.share||0}</b>次 LINE 分享</span><span><b>${T.ask||0}</b>次問問商品</span><span><b>${T.qr||0}</b>次掃包裝 QR</span><span><b>${T.ai||0}</b>次用 AI</span></div>
+ <div class="box" style="margin-bottom:16px"><h3>每天看商品次數</h3><div class="spark">${days.map(x=>`<i title="${x.day}：${x.views}" style="height:${Math.round(x.views/mxv*100)}%"></i>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:4px"><span>${days[0].day}</span><span>${days[days.length-1].day}</span></div></div>
+ <div class="cards">
+  <div class="box"><h3>最多人看的商品</h3>${bars(d.views,r=>r.name||r.id)}</div>
+  <div class="box"><h3>最多人點購買的商品</h3>${bars(d.buys,r=>r.name||r.id)}</div>
+  <div class="box"><h3>購買按鈕：各平台</h3>${bars(d.plats,r=>PN[r.platform]||r.platform)}</div>
+  <div class="box"><h3>最熱門的生活情境</h3>${bars(d.sits,r=>r.name)}</div>
+ </div>`;
+ $('sd').value=statDays;$('sd').onchange=e=>{statDays=+e.target.value;viewStats()};
 }
 
 load();

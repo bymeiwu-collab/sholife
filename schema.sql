@@ -41,3 +41,33 @@ CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL DEFAULT ''
 );
+
+-- 第二版新增
+ALTER TABLE products ADD COLUMN story TEXT NOT NULL DEFAULT '';
+ALTER TABLE products ADD COLUMN video TEXT NOT NULL DEFAULT '';
+
+CREATE TABLE IF NOT EXISTS events (
+  day TEXT NOT NULL, type TEXT NOT NULL, item TEXT NOT NULL DEFAULT '', extra TEXT NOT NULL DEFAULT '',
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, type, item, extra)
+);
+
+CREATE TABLE IF NOT EXISTS trials (
+  id TEXT PRIMARY KEY, product_id TEXT NOT NULL, tester TEXT NOT NULL DEFAULT '', tried_on TEXT NOT NULL DEFAULT '',
+  grip TEXT NOT NULL DEFAULT '', readable TEXT NOT NULL DEFAULT '', keep_using TEXT NOT NULL DEFAULT '', not_fit TEXT NOT NULL DEFAULT '',
+  note TEXT NOT NULL DEFAULT '', public INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_trials_product ON trials(product_id, public);
+
+CREATE TABLE IF NOT EXISTS bundles (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, intro TEXT NOT NULL DEFAULT '', items TEXT NOT NULL DEFAULT '',
+  sort INTEGER NOT NULL DEFAULT 999, active INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS lists (
+  id TEXT PRIMARY KEY, title TEXT NOT NULL DEFAULT '', items TEXT NOT NULL DEFAULT '[]',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS ai_log (ip_hash TEXT NOT NULL, kind TEXT NOT NULL, at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE INDEX IF NOT EXISTS idx_ai_log ON ai_log(ip_hash, at);

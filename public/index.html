@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>昇活家 SHO LIFE</title>
+<meta name="description" content="從中高齡與家人的真實需要出發，挑選好用的，也親手做出還沒有的。">
+<meta property="og:title" content="昇活家 SHO LIFE">
+<meta property="og:description" content="從中高齡與家人的真實需要出發，挑選好用的，也親手做出還沒有的。">
+<meta property="og:image" content="/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
 <style>
@@ -158,14 +162,104 @@ footer p{margin:0 0 6px;max-width:46em}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card:nth-child(3n+2){margin-top:0}.card:nth-child(2n){margin-top:clamp(0px,7vw,48px)}.house,.two{grid-template-columns:1fr}.trial{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.hero{grid-template-columns:1fr}.vt p{font-size:.85rem;letter-spacing:.2em}.grid{grid-template-columns:1fr}.card:nth-child(2n){margin-top:0}.dlg{grid-template-columns:1fr}.dlg .pic{aspect-ratio:4/3;min-height:0}.foot{grid-template-columns:1fr}.big-t span{display:none}.nv{gap:12px}.logo{width:96px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---- 第二版新增 ---- */
+#dlgBody>.db{padding-top:60px}
+.nv .tools{display:flex;gap:8px;flex:none;margin-left:auto}
+.tbtn{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--ink);background:none;cursor:pointer;font-size:.85rem}
+.tbtn b{font-weight:500;background:var(--heart);color:#fff;border-radius:10px;padding:0 7px;font-size:.75rem;line-height:1.5}
+.fav{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);cursor:pointer;display:grid;place-items:center;z-index:1}
+.fav svg{width:20px;height:20px}
+.fav[aria-pressed=true] path{fill:var(--heart);stroke:var(--heart)}
+.picw{position:relative}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip2{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:.875rem;text-decoration:none;color:var(--ink)}
+.chip2[aria-pressed=true]{border-color:var(--heart);color:var(--heart)}
+.story{background:var(--tint);padding:14px 16px;margin-top:8px;font-family:"Noto Serif TC",serif;line-height:2}
+.tr{border:1px solid var(--line);background:var(--paper);padding:16px 18px;margin-top:8px}
+.tr dl{display:grid;grid-template-columns:5.5em 1fr;gap:4px 10px;margin:8px 0 0;font-size:.9rem}
+.tr dt{color:var(--soft)}.tr dd{margin:0}
+.bundles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(16px,2.5vw,28px)}
+.bd{background:var(--paper);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
+.bd h3{font-size:1.3rem;margin:0 0 6px;letter-spacing:.12em}
+.bd p{color:var(--soft);margin:0 0 14px;font-size:.92rem}
+.bd ul{list-style:none;padding:0;margin:0 0 14px;flex:1}
+.bd li{border-top:1px solid var(--line)}
+.bd li button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;width:100%;padding:9px 0;box-sizing:border-box;font-size:.92rem}
+.bd li button:hover{color:var(--teal)}
+.bd li button:focus-visible{outline:2px solid var(--teal)}
+.bd .tot{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:8px;margin-bottom:14px}
+.ai2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.ai2 .panel h3{font-size:1.3rem;margin:0 0 6px;letter-spacing:.1em}
+.ai2 .panel>p{color:var(--soft);margin:0 0 16px;font-size:.92rem}
+.mic{width:56px;height:56px;border-radius:50%;border:0;background:var(--deep);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.mic svg{width:24px;height:24px}
+.mic.on{background:var(--heart);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(233,149,89,.2)}}
+.airow{display:flex;gap:12px;align-items:flex-start}
+.airow textarea{min-height:56px}
+.aires{margin-top:18px}
+.aires .reply{font-family:"Noto Serif TC",serif;line-height:2;margin:0 0 12px}
+.mini{display:grid;gap:8px}
+.mini button{all:unset;cursor:pointer;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;border:1px solid var(--line);background:var(--bg);padding:8px;box-sizing:border-box}
+.mini button:hover{border-color:var(--teal)}
+.mini button:focus-visible{outline:2px solid var(--teal)}
+.mini .th{position:relative;width:56px;height:70px;overflow:hidden}
+.mini .th svg,.mini .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini b{font-weight:500;display:block}
+.mini small{color:var(--soft);font-size:.82rem;line-height:1.6;display:block}
+.obs{margin:0 0 14px;padding-left:1.3em}
+.obs li{margin-bottom:6px}
+.photo-prev{max-width:100%;max-height:220px;display:block;margin:12px 0;object-fit:contain;background:var(--tint)}
+.file2{position:relative;overflow:hidden;display:inline-flex}
+.file2 input{position:absolute;inset:0;opacity:0;cursor:pointer}
+select.sel{min-height:48px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.note{font-size:.8rem;color:var(--soft);margin-top:10px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;padding:14px 0;font-family:"Noto Serif TC",serif;font-size:1.1rem;letter-spacing:.06em;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"＋";color:var(--teal)}
+.faq details[open] summary::after{content:"－"}
+.faq details p{margin:0 0 16px;color:var(--soft);max-width:44em}
+.sizes{display:grid;gap:10px;margin:18px 0}
+.sizes button{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);padding:14px 18px;box-sizing:border-box;line-height:1.6}
+.sizes button:hover,.sizes button[aria-pressed=true]{border-color:var(--teal);background:var(--tint)}
+.sizes button:focus-visible{outline:2px solid var(--teal)}
+.lst{list-style:none;padding:0;margin:0 0 12px}
+.lst li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+.lst li .nm{flex:1}
+.lst li.done .nm{text-decoration:line-through;color:var(--soft)}
+.lst input[type=checkbox]{width:24px;height:24px;accent-color:var(--teal);flex:none}
+.lst input[type=text]{width:7em;min-height:40px;padding:4px 8px;font-size:15px}
+.lst .rm{background:none;border:0;color:var(--soft);cursor:pointer;min-width:44px;min-height:44px;font-size:1.2rem}
+.copyrow{display:flex;gap:8px;margin-top:10px}
+.copyrow input{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--line);font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
+/* 小幫手 */
+.helper{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.hbtn{width:60px;height:60px;border-radius:50%;border:0;background:var(--deep);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);display:grid;place-items:center}
+.hbtn svg{width:30px;height:30px}
+.htip{max-width:min(300px,80vw);background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.12);padding:12px 14px;font-size:.9rem;line-height:1.7;position:relative;cursor:pointer}
+.htip[hidden]{display:none}
+.hpanel{width:min(360px,calc(100vw - 32px));max-height:min(560px,70vh);background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.hpanel[hidden]{display:none}
+.hh{display:flex;justify-content:space-between;align-items:center;background:var(--deep);color:#fff;padding:10px 8px 10px 16px}
+.hh b{font-family:"Noto Serif TC",serif;font-weight:400;letter-spacing:.12em}
+.hh button{background:none;border:0;color:#fff;font-size:1.3rem;width:44px;height:44px;cursor:pointer}
+.hbody{overflow:auto;padding:14px 16px;flex:1;font-size:.92rem}
+.hmsg{margin:0 0 10px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);line-height:1.75}
+.hmsg.me{background:var(--tint);border-color:transparent;margin-left:2em}
+.hq{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.hq button{min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:.82rem}
+.hform{display:flex;gap:8px;border-top:1px solid var(--line);padding:10px}
+.hform input{flex:1;min-height:44px;padding:0 12px;border:1px solid var(--line);font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+@media(max-width:860px){.ai2{grid-template-columns:1fr}}
+@media(max-width:600px){.tbtn span{display:none}.links{display:none}}
 </style>
 </head>
 <body>
 <div class="season" id="season"></div>
 <nav><div class="nv">
   <a href="#top" class="logo" aria-label="昇活家首頁"><img src="logo.png" alt="昇活家 SHO LIFE"></a>
-  <div class="links"><a href="#sit">情境找物</a><a href="#home">逛一間家</a><a href="#check">安心檢查</a><a href="#gift">送禮清單</a><a href="#trial">真人試用</a><a href="#wish">許願池</a></div>
-  <button class="big-t" id="bigT" aria-pressed="false">大<span>字模式</span></button>
+  <div class="links"><a href="#sit">情境找物</a><a href="#bundles">情境組合</a><a href="#home">逛一間家</a><a href="#ai">AI 幫你找</a><a href="#check">安心檢查</a><a href="#gift">送禮清單</a><a href="#trial">真人試用</a><a href="#wish">許願池</a><a href="#faq">常見問題</a></div>
+  <div class="tools"><button class="tbtn" id="listBtn" aria-label="我的清單"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>我的清單</span><b id="listN" hidden>0</b></button><button class="tbtn" id="sizeBtn">字級</button></div>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap hero">
@@ -199,18 +293,24 @@ footer p{margin:0 0 6px;max-width:46em}
   </svg></div>
 </div></header>
 
-<section class="band" id="sit" style="padding-top:0"><div class="wrap">
+<section class="band" id="sit" style="padding-top:0" data-help="sit"><div class="wrap">
   <div class="sh"><span class="num">i.</span><h2>從生活裡的小事找起</h2></div>
   <p class="lead">每一件選物，都從一個真實的生活需要開始。選一個你或爸媽最近遇到的狀況。</p>
   <div class="sits" id="sits" role="group" aria-label="生活情境"></div>
   <div class="gbar"><span id="count"></span><input id="gq" type="search" placeholder="搜尋選物，例如：夜燈" aria-label="搜尋選物"></div>
   <div class="grid" id="grid"></div>
   <div id="moreWrap" style="text-align:center;margin-top:48px"><button class="btn ghost" id="moreBtn"></button></div>
-  
+  <p class="sample" id="demoNote" hidden>預覽模式：以上為模擬商品與售價。</p>
 </div></section>
 
-<section class="band dark" id="home"><div class="wrap">
-  <div class="sh"><span class="num">ii.</span><h2>逛一間家</h2></div>
+<section class="band" id="bundles" style="background:var(--tint)" data-help="bundles"><div class="wrap">
+  <div class="sh"><span class="num">ii.</span><h2>情境組合</h2></div>
+  <p class="lead">一次照顧好一個生活情境，整組加進清單，再傳給家人一起討論。</p>
+  <div class="bundles" id="bundleList"></div>
+</div></section>
+
+<section class="band dark" id="home" data-help="home"><div class="wrap">
+  <div class="sh"><span class="num">iii.</span><h2>逛一間家</h2></div>
   <p class="lead">點一個房間，看看那裡可以多一點安心。</p>
   <div class="house">
     <div class="hfig"><svg viewBox="0 0 500 400" id="houseSvg" role="group" aria-label="家的平面圖">
@@ -230,8 +330,34 @@ footer p{margin:0 0 6px;max-width:46em}
   </div>
 </div></section>
 
-<section class="band" id="check"><div class="wrap">
-  <div class="sh"><span class="num">iii.</span><h2>爸媽家安心檢查</h2></div>
+<section class="band" id="ai" data-help="ai"><div class="wrap">
+  <div class="sh"><span class="num">iv.</span><h2>AI 幫你找</h2></div>
+  <p class="lead">不知道該找什麼？用說的，或拍一張爸媽家的照片，讓 AI 從昇活家的選物裡幫你挑。</p>
+  <div class="ai2">
+    <div class="panel">
+      <h3>用說的找東西</h3>
+      <p>按麥克風說出遇到的狀況，也可以直接打字。</p>
+      <div class="airow"><button class="mic" id="micBtn" aria-label="按下開始說話"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+      <textarea id="findText" maxlength="300" placeholder="例如：我媽最近手沒力，罐頭都打不開" aria-label="描述你遇到的狀況"></textarea></div>
+      <div class="row"><button class="btn" id="findBtn">幫我找</button></div>
+      <div class="aires" id="findRes" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <h3>拍照找解法</h3>
+      <p>拍一張浴室、玄關、臥室或廚房的照片，AI 會看看哪裡可以更方便、更安心。</p>
+      <div class="row" style="margin-top:0;align-items:center">
+        <select class="sel" id="photoRoom" aria-label="照片是哪個空間"><option value="浴室">浴室</option><option value="玄關">玄關</option><option value="臥室">臥室</option><option value="廚房">廚房</option><option value="客廳">客廳</option></select>
+        <span class="btn file2" role="button">選擇或拍攝照片<input type="file" id="photoFile" accept="image/*" aria-label="選擇或拍攝照片"></span>
+      </div>
+      <img class="photo-prev" id="photoPrev" alt="" hidden>
+      <div class="aires" id="photoRes" aria-live="polite"></div>
+      <p class="note">照片只用在這一次分析，不會保存。拍的時候請避開人臉與個人資料。AI 的建議僅供參考，有身體狀況請先問醫師或治療師。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="check" style="padding-top:0" data-help="check"><div class="wrap">
+  <div class="sh"><span class="num">v.</span><h2>爸媽家安心檢查</h2></div>
   <p class="lead">七個問題，一分鐘完成。結果可以直接傳到 LINE 給家人。</p>
   <div class="two">
     <div class="panel" id="quiz"></div>
@@ -239,11 +365,11 @@ footer p{margin:0 0 6px;max-width:46em}
   </div>
 </div></section>
 
-<section class="band" id="gift" style="background:var(--tint)"><div class="wrap">
-  <div class="sh"><span class="num">iv.</span><h2>送禮清單產生器</h2></div>
+<section class="band" id="gift" style="background:var(--tint)" data-help="gift"><div class="wrap">
+  <div class="sh"><span class="num">vi.</span><h2>送禮清單產生器</h2></div>
   <p class="lead">選對象和預算，幫你配好一份禮物清單，連卡片上的話都寫好了。</p>
   <div class="two">
-    <div class="panel">
+    <div class="panel" id="giftForm">
       <div class="field"><span>送給誰</span><div class="opts" id="gWho"></div></div>
       <div class="field"><span>預算</span><div class="opts" id="gBud"></div></div>
       <div class="field"><span>節日</span><div class="opts" id="gOcc"></div></div>
@@ -252,21 +378,16 @@ footer p{margin:0 0 6px;max-width:46em}
   </div>
 </div></section>
 
-<section class="band" id="trial"><div class="wrap">
-  <div class="sh"><span class="num">v.</span><h2>真人試用紀錄</h2></div>
-  <p class="lead">每件選物都會請真實的長輩試用，記錄四件事。第一批試用者招募中，紀錄會陸續公開。</p>
-  <div class="trial">
-    <div><b>拿得穩嗎</b><span>重量、握感、手小或手沒力時好不好拿</span></div>
-    <div><b>看得懂嗎</b><span>不看說明，第一次能不能自己用</span></div>
-    <div><b>用得久嗎</b><span>用滿兩週後，還會不會繼續用</span></div>
-    <div><b>不適合誰</b><span>試用中發現的限制，誠實寫出來</span></div>
-  </div>
+<section class="band" id="trial" data-help="trial"><div class="wrap">
+  <div class="sh"><span class="num">vii.</span><h2>真人試用紀錄</h2></div>
+  <p class="lead">每件選物都請真實的長輩試用，記錄四件事：拿得穩嗎、看得懂嗎、用得久嗎、不適合誰。</p>
+  <div id="trialList"></div>
   <div class="row"><a class="btn line" id="trialLine" href="#" target="_blank" rel="noopener">報名成為試用者（LINE）</a></div>
 </div></section>
 
-<section class="band dark" id="wish"><div class="wrap two">
+<section class="band dark" id="wish" data-help="wish"><div class="wrap two">
   <div>
-    <div class="sh"><span class="num">vi.</span><h2>許願池</h2></div>
+    <div class="sh"><span class="num">viii.</span><h2>許願池</h2></div>
     <p class="lead">生活裡有什麼小困擾？寫下來，我們去幫你找解法。市面上找不到的，我們試著自己做出來。</p>
     <label class="field" for="wText"><span>你的困擾</span><textarea id="wText" maxlength="200" placeholder="例如：我媽打開罐頭很吃力"></textarea></label>
     <label class="field" for="wName"><span>暱稱（選填）</span><input id="wName" type="text" maxlength="20" placeholder="例如：台中的女兒"></label>
@@ -275,6 +396,18 @@ footer p{margin:0 0 6px;max-width:46em}
     <div class="status" id="wStatus" style="color:#c9d9d5"></div>
   </div>
   <div><h3 class="serif" style="font-size:1.2rem;letter-spacing:.12em;margin:0 0 8px">大家的願望</h3><ul class="wl" id="wList"></ul></div>
+</div></section>
+
+<section class="band" id="faq" data-help="faq"><div class="wrap">
+  <div class="sh"><span class="num">ix.</span><h2>常見問題</h2></div>
+  <div class="faq">
+    <details><summary>要在哪裡買？</summary><p>每件商品都列出昇活家在蝦皮、momo、PChome、Amazon 的官方賣場，選你最習慣的平台購買就好。付款、出貨都由平台處理。</p></details>
+    <details><summary>各平台價格為什麼不一樣？</summary><p>各平台的活動、折扣與運費不同，售價可能略有差異，請以賣場頁面為準。</p></details>
+    <details><summary>可以退換貨嗎？</summary><p>可以。請到你購買的平台訂單頁申請，依各平台的退換貨流程處理。依消費者保護法，網路購物在收到商品後 7 天內享有解除契約的權利（部分商品依法例外）。</p></details>
+    <details><summary>商品有問題要找誰？</summary><p>直接用 LINE 問我們，或掃商品包裝上的 QR code，裡面有使用說明和聯絡按鈕。</p></details>
+    <details><summary>這個適合我爸媽嗎？</summary><p>每件商品都寫了「適合誰」和「不適合誰」，可以先看看。我們只說明產品怎麼用；如果有身體狀況，請先問醫師或治療師。</p></details>
+    <details><summary>「昇活家自製」是什麼？</summary><p>市面上找不到合適的，我們就自己設計、製作。自製商品一樣在各平台的昇活家官方賣場販售。</p></details>
+  </div>
 </div></section>
 
 <footer class="band"><div class="wrap foot">
@@ -287,14 +420,26 @@ footer p{margin:0 0 6px;max-width:46em}
 
 <dialog id="dlg"><button class="x" id="dlgX" aria-label="關閉">×</button><div id="dlgBody"></div></dialog>
 
+<div class="helper" id="helper">
+  <div class="htip" id="htip" hidden role="status"></div>
+  <div class="hpanel" id="hpanel" hidden role="dialog" aria-label="昇活家小幫手">
+    <div class="hh"><b>昇活家小幫手</b><button id="hclose" aria-label="關閉小幫手">×</button></div>
+    <div class="hbody" id="hbody"></div>
+    <form class="hform" id="hform"><input id="hq" maxlength="200" placeholder="問我怎麼使用這個網站" aria-label="問小幫手"><button class="btn" style="padding:0 14px">問</button></form>
+  </div>
+  <button class="hbtn" id="hbtn" aria-label="打開昇活家小幫手" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14l-6 5v-5H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="11" cy="15.5" r="1.6" fill="currentColor"/><circle cx="16" cy="15.5" r="1.6" fill="currentColor"/><circle cx="21" cy="15.5" r="1.6" fill="currentColor"/></svg></button>
+</div>
+
 <script>
 {
-const API_URL='/api'; // Cloudflare Pages Functions
-let LINE_OA='https://line.me/R/ti/p/@sholife'; // 以後台「設定」為準
-let SITE='https://sholife.tw';
+const API='/api';
+let DEMO=false,AI_ON=false;
+let LINE_OA='https://line.me/R/ti/p/@sholife';
+let SITE=location.origin&&location.origin.startsWith('http')?location.origin:'https://sholife.pages.dev';
 const PLAT={shopee:['蝦皮購物',k=>'https://shopee.tw/search?keyword='+encodeURIComponent(k)],momo:['momo 購物網',k=>'https://www.momoshop.com.tw/search/searchShop.jsp?keyword='+encodeURIComponent(k)],pchome:['PChome 24h',k=>'https://24h.pchome.com.tw/search/?q='+encodeURIComponent(k)],amazon:['Amazon',k=>'https://www.amazon.com/s?k='+encodeURIComponent(k)]};
 const SITS=[['night','夜裡怕摸黑'],['slip','地板容易滑'],['bend','彎腰拿東西吃力'],['read','字太小看不清'],['grip','手沒力打不開'],['stiff','久坐肩頸僵'],['cold','天冷手腳冰'],['forget','東西常常忘'],['sleep','想睡得更好'],['out','出門散步'],['bath','洗澡不方便'],['eat','吃飯喝水']];
-// 十件主打選物的詳細內容，覆蓋 products.js 的同名商品
+const SITN=Object.fromEntries(SITS);
+// 預覽模式用的主打商品（正式網站以資料庫為準）
 const CORE=[
  {id:'light',n:'人體感應小夜燈',p:390,sit:['night'],room:'bed',kw:'人體感應 小夜燈',on:['shopee','momo','pchome','amazon'],why:'夜裡起身，光便悄悄亮起。走廊、床邊、浴室門口，都留一盞溫柔。',fit:'晚上會起床的人、走廊沒有開關的家',nf:'需要整夜亮著的人，感應燈約 30 秒後會自動熄滅。',use:['撕開背膠，貼在床邊或走廊離地約 30 公分處','有人經過會自動亮，離開後自己熄滅','燈變暗時記得充電或換電池'],warn:'不要貼在浴室裡會被水噴到的地方'},
  {id:'shoe',n:'防滑室內拖鞋',p:450,sit:['slip'],room:'bath',kw:'防滑 室內拖鞋',on:['shopee','momo','pchome'],why:'深紋鞋底、包覆好穿脫，走過浴室與廚房，每一步都踏實。',fit:'家裡是磁磚地、浴室外常有水的家',nf:'腳背很腫或需要特殊鞋墊的人，請先試穿確認。',use:['選比平常大半號，穿起來不擠腳','鞋底磨平了就換新的','進浴室前在踏墊上踩乾再走'],warn:'鞋底沾到油或肥皂水一樣會滑'},
@@ -308,11 +453,12 @@ const CORE=[
  {id:'opener',n:'省力開瓶開罐器',p:320,sit:['grip'],room:'kitchen',kw:'省力 開罐器 開瓶器',on:['shopee','momo','amazon'],why:'轉不開的瓶蓋、拉不起的罐頭，交給它輕輕一轉。',fit:'手沒什麼力氣、常打不開瓶罐的人',nf:'太大或形狀特殊的瓶蓋，購買前先看尺寸。',use:['把瓶蓋卡進開罐器的凹槽','一手扶瓶身，一手往逆時針方向轉','罐頭拉環用尾端的勾子勾起'],warn:'打開的罐頭邊緣很利，小心割手'}
 ];
 const CMAP=Object.fromEntries(CORE.map(c=>[c.id,c]));
-let D=CORE.map(d=>Object.assign({ic:d.id,pl:-1},d,CMAP[d.id]||{}));
+let D=CORE.map(d=>Object.assign({ic:d.id,pl:-1},d));
+let BUNDLES=[{id:'b-bath',name:'浴室安心組',intro:'浴室是家裡最容易滑的地方，從踩進去到走出來都照顧到。',items:['b01','shoe','b02','g04']},{id:'b-night',name:'夜間起身組',intro:'半夜起床上廁所，從床邊到浴室一路都有光、有地方扶。',items:['light','l02','z04','s07']},{id:'b-warm',name:'暖暖過冬組',intro:'寒流來的時候，讓手腳和膝蓋都是暖的。',items:['blanket','c07','c08','cup']},{id:'b-kitchen',name:'廚房省力組',intro:'開瓶、開罐、端熱鍋，手沒什麼力氣也做得到。',items:['opener','p02','k06','p03']}];
 const ROOMS={door:['玄關','出門與回家的地方，彎腰穿鞋、拿鑰匙都在這裡。',[60,265,95,115],[107,330]],living:['客廳','一天待最久的地方，看書、看電視、坐著休息。',[60,150,190,115],[155,215]],bed:['臥室','夜裡起身的第一步，從床邊開始。',[250,150,190,115],[345,215]],kitchen:['廚房','開瓶開罐、裝水倒水，手常用力的地方。',[155,265,95,115],[202,330]],bath:['浴室','最容易滑的地方，多一點防護就多一份安心。',[250,265,190,115],[345,330]]};
 const QZ=[['晚上會起床上廁所嗎？','light'],['家裡浴室或廚房地板容易濕滑嗎？','shoe'],['撿地上的東西或拿高處，會覺得吃力嗎？','grab'],['看報紙、說明書，覺得字太小嗎？','lens'],['打開瓶蓋或罐頭，會覺得費力嗎？','opener'],['冬天手腳容易冰冷嗎？','blanket'],['一天大部分時間都坐著嗎？','roll']];
-const SEASON=[[[12,1,2],'寒流季節','暖腳毯和保溫瓶，陪爸媽過一個暖冬',['blanket','cup']],[[3,4],'春天換季','早晚溫差大，夜裡起身多一盞燈',['light','shoe']],[[5,6],'梅雨季','地板濕滑，浴室廚房多一份防護',['shoe','grab']],[[7,8],'夏日','記得多喝水，散步帶著保溫瓶',['cup','ball']],[[9,10,11],'秋天','天涼好讀書，給眼睛一圈暖光',['lens','roll']]];
-// 盤面：[底色, 陰影色]，物件畫在中央，有底部陰影與受光面
+// 二十四節氣：月、日、名稱、對應情境、提醒
+const TERMS=[[1,5,'小寒','cold','冷到骨子裡的日子，膝蓋和腳底先顧暖。'],[1,20,'大寒','cold','一年最冷的時候，出門記得帽子圍巾。'],[2,4,'立春','out','春天來了，天氣好就陪爸媽出門走走。'],[2,19,'雨水','slip','雨變多了，玄關和浴室地板留意濕滑。'],[3,5,'驚蟄','sleep','春雷響，睡眠容易被打擾，睡前留一盞小燈。'],[3,20,'春分','out','日夜一樣長，散步的好時節。'],[4,4,'清明','out','掃墓出門多，鞋子要好走、包包要輕。'],[4,20,'穀雨','slip','春雨綿綿，地面濕滑多一份防護。'],[5,5,'立夏','eat','天氣轉熱，水要喝夠。'],[5,21,'小滿','slip','梅雨季開始，浴室防滑最要緊。'],[6,5,'芒種','slip','梅雨正盛，地墊記得常晾乾。'],[6,21,'夏至','eat','白天最長，午後多補水。'],[7,7,'小暑','eat','熱起來了，出門帶水、戴帽。'],[7,22,'大暑','eat','一年最熱，冷氣房裡也要多喝水。'],[8,7,'立秋','sleep','早晚開始轉涼，睡覺留意保暖。'],[8,23,'處暑','out','暑氣漸退，傍晚散步正舒服。'],[9,7,'白露','cold','早晚溫差大，薄外套放門口。'],[9,23,'秋分','read','天涼好讀書，給眼睛一圈暖光。'],[10,8,'寒露','cold','夜裡變冷，腿上多蓋一條毯子。'],[10,23,'霜降','cold','天冷手腳冰，暖暖的東西準備起來。'],[11,7,'立冬','cold','冬天開始，被窩先暖好。'],[11,22,'小雪','sleep','天黑得早，夜裡起身多一盞燈。'],[12,7,'大雪','cold','天冷了，膝上毯和暖腳襪套準備好。'],[12,21,'冬至','eat','吃碗湯圓，一家人團圓。']];
 const PAL=[['#d9d4c6','#7d7462'],['#cfd8cf','#5d6e62'],['#e3d7c5','#7d6a52'],['#d4dbd9','#5d6d6a'],['#e6dccb','#806f56'],['#d3ddd7','#5a6f64'],['#ddd2c4','#76675a'],['#e4d6cc','#7f6656']];
 const PLATE={light:['#d9d4c6','#7d7462'],shoe:['#cfd8cf','#5d6e62'],box:['#e3d7c5','#7d6a52'],grab:['#d4dbd9','#5d6d6a'],lens:['#e6dccb','#806f56'],ball:['#d3ddd7','#5a6f64'],roll:['#ddd2c4','#76675a'],cup:['#d7dcd5','#5e6a62'],blanket:['#e4d6cc','#7f6656'],opener:['#d6dad2','#5f685e']};
 const OBJ={
@@ -332,69 +478,181 @@ const OBJ={
  opener:'<circle cx="200" cy="300" r="64" fill="#f4efe4"/><circle cx="200" cy="300" r="34" fill="#3a3f3e"/><circle cx="200" cy="300" r="22" fill="#d6dad2"/><rect x="250" y="286" width="90" height="28" rx="14" fill="#2e7a72"/><path d="M228 252a64 64 0 0 1 30 30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>'
 };
 const pic=d=>{if(d.img)return `<img src="${esc(d.img)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;const c=d.pl>=0?PAL[d.pl]:(PLATE[d.id]||PAL[0]);return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="${c[0]}"/><rect y="384" width="400" height="116" fill="${c[1]}" opacity=".18"/><path d="M0 0L170 0 400 330 400 500z" fill="#fff" opacity=".13"/><ellipse cx="200" cy="392" rx="96" ry="12" fill="${c[1]}" opacity=".35"/>${OBJ[d.ic]||OBJ.box}</svg>`};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 let byId={};
-const nt=n=>'NT$'+n.toLocaleString('en-US');
+const nt=n=>'NT$'+Number(n||0).toLocaleString('en-US');
 const lineURL=t=>'https://line.me/R/msg/text/?'+encodeURIComponent(t);
 const arrow='<svg viewBox="0 0 22 10" width="22" height="10" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>';
+const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="#262a2b" stroke-width="1.6"/></svg>';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const prodURL=d=>DEMO?SITE+'/#'+d.id:SITE+'/p/'+d.id;
+async function api(path,opt){const r=await fetch(API+path,opt);let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.ok===false)throw new Error(j.error||'連線失敗，請稍後再試');return j}
+const postJSON=(path,b,m='POST')=>api(path,{method:m,headers:{'content-type':'application/json'},body:JSON.stringify(b)});
 
-/* 大字模式 */
-const setBig=on=>{document.documentElement.classList.toggle('big',on);$('bigT').setAttribute('aria-pressed',on);try{localStorage.setItem('shj-big',on?'1':'')}catch(e){}};
-try{if(localStorage.getItem('shj-big'))setBig(true)}catch(e){}
-$('bigT').onclick=()=>setBig(!document.documentElement.classList.contains('big'));
+/* 點擊統計：只記每天的次數，不記個人 */
+function track(t,id='',x=''){if(DEMO)return;try{navigator.sendBeacon(API+'/track',new Blob([JSON.stringify({t,id,x})],{type:'application/json'}))}catch(e){}}
 
-/* 季節提醒 */
+/* LINE：問問這件商品 */
+function askURL(text){const m=String(LINE_OA).match(/@([\w.\-]+)/);return m?'https://line.me/R/oaMessage/%40'+m[1]+'/?'+encodeURIComponent(text):LINE_OA}
+
+/* 字級 */
+const SIZES=[[16,'標準'],[19,'大一點'],[22,'特大']];
+function applySize(px,save=true){document.documentElement.style.fontSize=px+'px';document.documentElement.classList.toggle('big',px>=19);if(save)store.set('shj-size',px)}
+function sizeDialog(first){
+ const cur=store.get('shj-size',16);
+ $('dlgBody').innerHTML=`<div class="db" style="max-width:560px;margin:0 auto"><h2>${first?'歡迎來到昇活家':'調整字級'}</h2><p>哪一行字，你看起來最舒服？點一下就好，之後隨時可以按右上角的「字級」再調整。</p>
+ <div class="sizes">${SIZES.map(([px,l])=>`<button data-px="${px}" aria-pressed="${cur===px}" style="font-size:${px}px">${l}：為日常，好好挑選。</button>`).join('')}</div></div>`;
+ $('dlgBody').querySelector('.sizes').onclick=e=>{const b=e.target.closest('[data-px]');if(!b)return;applySize(+b.dataset.px);dlg.close()};
+ if(!dlg.open)dlg.showModal();
+}
+applySize(store.get('shj-size',16),false);
+$('sizeBtn').onclick=()=>sizeDialog(false);
+
+/* 節氣 */
 function renderSeason(){
- const m=new Date().getMonth()+1,se=SEASON.find(s=>s[0].includes(m)),names=se[3].filter(i=>byId[i]).map(i=>esc(byId[i].n));
- $('season').innerHTML=`<b>${se[1]}</b>${se[2]}${names.length?'・推薦 '+names.join('、'):''}<button id="seaBtn">加入 LINE 收季節提醒</button>`;
+ const now=new Date(),y=now.getFullYear();let t=TERMS[TERMS.length-1];
+ for(const x of TERMS){if(new Date(y,x[0]-1,x[1])<=now)t=x}
+ const picks=D.filter(d=>d.sit.includes(t[3])).slice(0,2).map(d=>esc(d.n));
+ $('season').innerHTML=`<b>${t[2]}</b>${esc(t[4])}${picks.length?'・推薦 '+picks.join('、'):''}<button id="seaBtn">加入 LINE 收節氣提醒</button>`;
  $('seaBtn').onclick=()=>{location.href=LINE_OA};
  $('trialLine').href=LINE_OA;
 }
 
+/* 我的清單 */
+let MY=store.get('shj-list',[]);
+function setMy(ids){MY=[...new Set(ids)].filter(i=>byId[i]||!Object.keys(byId).length);store.set('shj-list',MY);$('listN').textContent=MY.length;$('listN').hidden=!MY.length;document.querySelectorAll('[data-fav]').forEach(b=>b.setAttribute('aria-pressed',MY.includes(b.dataset.fav)))}
+function toggleMy(id){const on=!MY.includes(id);setMy(on?[...MY,id]:MY.filter(x=>x!==id));if(on)track('list',id,'add');return on}
+
 /* 情境找物 */
 let sit='all',shown=12,q='';
-function renderSits(){$('sits').innerHTML=[['all','全部選物'],['own','昇活家自製'],...SITS].map(([k,v])=>`<button class="sit" data-s="${k}" aria-pressed="${sit===k}">${v}</button>`).join('')}
+function card(d,i){return `<article class="card"><div class="picw"><button class="pic" data-d="${d.id}" aria-label="查看 ${esc(d.n)}">${pic(d)}</button><button class="fav" data-fav="${d.id}" aria-pressed="${MY.includes(d.id)}" aria-label="加入我的清單">${heart}</button></div><div class="meta"><span class="num">No.${String(i+1).padStart(2,'0')}${d.own?'<span class="own">昇活家自製</span>':''}</span><span>${nt(d.p)}</span></div><h3>${esc(d.n)}</h3><p class="why">${esc(d.why)}</p><p class="nf"${d.nf?'':' style="border:0"'}>${d.nf?'不適合：'+esc(d.nf):''}</p><button class="more" data-d="${d.id}">看選物理由與購買 ${arrow}</button></article>`}
 function renderGrid(){
- renderSits();
+ $('sits').innerHTML=[['all','全部選物'],['own','昇活家自製'],...SITS].map(([k,v])=>`<button class="sit" data-s="${k}" aria-pressed="${sit===k}">${v}</button>`).join('');
  const qq=q.trim().toLowerCase();
- const all=D.filter(d=>(sit==='all'||(sit==='own'?d.own:d.sit.includes(sit)))&&(!qq||(d.n+d.why+d.fit).toLowerCase().includes(qq)));
- const list=all.slice(0,shown);
+ const all=D.filter(d=>(sit==='all'||(sit==='own'?d.own:d.sit.includes(sit)))&&(!qq||(d.n+d.why+(d.fit||'')).toLowerCase().includes(qq)));
  $('count').textContent=`共 ${all.length} 件選物`;
  $('moreWrap').hidden=all.length<=shown;
  $('moreBtn').textContent=`再看 ${Math.min(12,all.length-shown)} 件（還有 ${all.length-shown} 件）`;
- $('grid').innerHTML=list.map((d,i)=>`<article class="card"><button class="pic" data-d="${d.id}" aria-label="查看 ${esc(d.n)}">${pic(d)}</button><div class="meta"><span class="num">No.${String(i+1).padStart(2,'0')}${d.own?'<span class="own">昇活家自製</span>':''}</span><span>${nt(d.p)}</span></div><h3>${esc(d.n)}</h3><p class="why">${esc(d.why)}</p><p class="nf"${d.nf?'':' style="border:0"'}>${d.nf?'不適合：'+esc(d.nf):''}</p><button class="more" data-d="${d.id}">看選物理由與購買 ${arrow}</button></article>`).join('')||'<div class="empty">這個情境的選物準備中。</div>';
+ $('grid').innerHTML=all.slice(0,shown).map(card).join('')||'<div class="empty">這個情境的選物準備中，可以到許願池告訴我們。</div>';
 }
-$('sits').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sit=b.dataset.s;shown=12;renderGrid()}};
+$('sits').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sit=b.dataset.s;shown=12;renderGrid();if(sit!=='all')track('sit',sit)}};
 $('moreBtn').onclick=()=>{shown+=12;renderGrid()};
 $('gq').addEventListener('input',e=>{q=e.target.value;shown=12;renderGrid()});
-$('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(b)openItem(b.dataset.d)};
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-fav]');if(f){e.preventDefault();toggleMy(f.dataset.fav);return}
+ const b=e.target.closest('[data-d]');if(b&&!b.closest('#dlg .lst')){openItem(b.dataset.d)}
+});
+
+/* 唸給我聽 */
+let speaking=null;
+function speak(text,btn){
+ if(!('speechSynthesis' in window)){btn&&(btn.textContent='這個瀏覽器不支援朗讀');return}
+ if(speaking===btn){speechSynthesis.cancel();speaking=null;btn.textContent='唸給我聽';return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';u.rate=.9;
+ const v=speechSynthesis.getVoices().find(v=>/zh[-_]TW/i.test(v.lang));if(v)u.voice=v;
+ u.onend=()=>{if(speaking===btn){speaking=null;btn.textContent='唸給我聽'}};
+ speaking=btn;btn.textContent='停止朗讀';speechSynthesis.speak(u);
+}
 
 /* 商品詳情 */
 const dlg=$('dlg');
-function shareText(d,to){return (to==='p'?'爸媽，我看到這個覺得很適合你們：':'我看到一個東西覺得不錯，幫我看看：')+`\n${d.n}\n${d.why}\n${SITE}/#${d.id}`}
+function shareText(d,to){return (to==='p'?'爸媽，我看到這個覺得很適合你們：':'我看到一個東西覺得不錯，幫我看看：')+`\n${d.n}\n${d.why}\n${prodURL(d)}`}
+async function loadTrials(d){
+ const box=$('itemTrials');if(!box||DEMO)return;
+ try{const j=await api('/trials?product='+encodeURIComponent(d.id));if(!j.trials.length)return;
+  box.innerHTML='<h4>真人試用</h4>'+j.trials.map(trialHTML).join('')}catch(e){}
+}
+const trialHTML=t=>`<div class="tr"><b>${esc(t.tester||'試用者')}</b>${t.product_name?`・${esc(t.product_name)}`:''}${t.tried_on?`<small style="color:var(--soft)">・${esc(t.tried_on)}</small>`:''}<dl>${t.grip?`<dt>拿得穩嗎</dt><dd>${esc(t.grip)}</dd>`:''}${t.readable?`<dt>看得懂嗎</dt><dd>${esc(t.readable)}</dd>`:''}${t.keep_using?`<dt>用得久嗎</dt><dd>${esc(t.keep_using)}</dd>`:''}${t.not_fit?`<dt>不適合誰</dt><dd>${esc(t.not_fit)}</dd>`:''}${t.note?`<dt>其他</dt><dd>${esc(t.note)}</dd>`:''}</dl></div>`;
 function openItem(id){
  const d=byId[id];if(!d)return;
+ try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}speaking=null;
+ const readText=`${d.n}。${d.why}${d.fit?'。適合：'+d.fit:''}${d.nf?'。不適合：'+d.nf:''}`;
  $('dlgBody').innerHTML=`<div class="dlg"><div class="pic">${pic(d)}</div><div class="db">
   ${d.own?'<span class="own" style="margin:0 0 6px">昇活家自製</span><br>':''}<span class="num" style="color:var(--teal);font-size:1.1rem">售價 ${nt(d.p)}</span><h2>${esc(d.n)}</h2><p>${esc(d.why)}</p>
+  <div class="acts"><button class="chip2" data-fav="${d.id}" aria-pressed="${MY.includes(d.id)}">♡ 加入我的清單</button><button class="chip2" id="ttsBtn">唸給我聽</button><a class="chip2" id="askA" href="${esc(askURL('我想問：'+d.n))}" target="_blank" rel="noopener">問問這件商品</a></div>
   ${d.fit?`<h4>適合</h4><p>${esc(d.fit)}</p>`:''}${d.nf?`<h4>不適合</h4><p class="nfx">${esc(d.nf)}</p>`:''}
-  <h4>選擇你習慣的平台購買</h4><div class="buy">${d.on.map(k=>`<a href="${esc((d.links&&d.links[k])||PLAT[k][1](d.kw))}" target="_blank" rel="noopener sponsored"><span>昇活家・${PLAT[k][0]}賣場</span>${arrow}</a>`).join('')}</div><p style="font-size:.85rem;margin-top:8px">${d.own?'昇活家自己設計製作。':''}每個平台都是昇活家官方賣場，由我們出貨與提供售後服務。</p>
-  <div class="row"><a class="btn line" href="${esc(lineURL(shareText(d,'p')))}" target="_blank" rel="noopener">傳給爸媽</a><a class="btn line" href="${esc(lineURL(shareText(d,'k')))}" target="_blank" rel="noopener">傳給孩子</a>${d.use&&d.use.length?'<button class="btn ghost" id="ucBtn">大字使用卡</button>':''}</div>
+  ${d.story?`<h4>選物故事</h4><p class="story">${esc(d.story)}</p>`:''}
+  <h4>選擇你習慣的平台購買</h4><div class="buy" id="buyBox">${d.on.map(k=>`<a href="${esc((d.links&&d.links[k])||PLAT[k][1](d.kw))}" data-plat="${k}" target="_blank" rel="noopener"><span>昇活家・${PLAT[k][0]}賣場</span>${arrow}</a>`).join('')}</div>
+  <p style="font-size:.85rem;margin-top:8px">${d.own?'昇活家自己設計製作。':''}每個平台都是昇活家官方賣場，由我們出貨與提供售後服務。</p>
+  <div id="itemTrials"></div>
+  <div class="row"><a class="btn line" data-share="p" href="${esc(lineURL(shareText(d,'p')))}" target="_blank" rel="noopener">傳給爸媽</a><a class="btn line" data-share="k" href="${esc(lineURL(shareText(d,'k')))}" target="_blank" rel="noopener">傳給孩子</a>${d.use&&d.use.length?'<button class="btn ghost" id="ucBtn">大字使用卡</button>':''}</div>
  </div></div>`;
+ $('ttsBtn').onclick=e=>speak(readText,e.currentTarget);
+ $('askA').onclick=()=>track('ask',d.id);
+ $('buyBox').onclick=e=>{const a=e.target.closest('[data-plat]');if(a)track('buy',d.id,a.dataset.plat)};
+ $('dlgBody').querySelectorAll('[data-share]').forEach(a=>a.onclick=()=>track('share',d.id,a.dataset.share));
  if($('ucBtn'))$('ucBtn').onclick=()=>useCard(d);
  if(!dlg.open)dlg.showModal();
+ track('view',d.id);loadTrials(d);
 }
-function useCard(d){
- $('dlgBody').innerHTML=`<div class="db" style="max-width:640px;margin:0 auto"><div class="ucard"><h2>${esc(d.n)}</h2><ol>${d.use.map(u=>`<li>${esc(u)}</li>`).join('')}</ol><div class="warn">注意：${esc(d.warn)}</div><div style="font-size:.9rem;margin-top:14px;color:#557">昇活家 SHO LIFE 選物使用卡</div></div>
+function useCard(d,fromQr){
+ const txt=`${d.n}使用方式。`+(d.use||[]).map((u,i)=>`第${i+1}，${u}`).join('。')+(d.warn?`。注意：${d.warn}`:'');
+ $('dlgBody').innerHTML=`<div class="db" style="max-width:640px;margin:0 auto">${fromQr?'<p style="margin-bottom:12px">謝謝你選擇昇活家，這是這件商品的使用方式。</p>':''}<div class="ucard"><h2>${esc(d.n)}</h2><ol>${(d.use||[]).map(u=>`<li>${esc(u)}</li>`).join('')}</ol>${d.warn?`<div class="warn">注意：${esc(d.warn)}</div>`:''}<div style="font-size:.9rem;margin-top:14px;color:#557">昇活家 SHO LIFE 選物使用卡</div></div>
+ <div class="row"><button class="btn ghost" id="ttsBtn2">唸給我聽</button>${d.video?`<a class="btn ghost" href="${esc(d.video)}" target="_blank" rel="noopener">看示範影片</a>`:''}<a class="btn line" id="askB" href="${esc(askURL('我買了「'+d.n+'」，想問：'))}" target="_blank" rel="noopener">用了有問題？問我們</a></div>
  <p style="margin-top:14px;font-size:.9rem">截圖存在手機相簿，或傳給家人，隨時拿出來看。</p>
- <div class="row"><a class="btn line" href="${esc(lineURL(`【${d.n}】使用方式\n`+d.use.map((u,i)=>`${i+1}. ${u}`).join('\n')+`\n注意：${d.warn}`))}" target="_blank" rel="noopener">用 LINE 傳使用方式</a><button class="btn ghost" id="ucBack">返回</button></div></div>`;
+ <div class="row"><a class="btn line" href="${esc(lineURL(`【${d.n}】使用方式\n`+(d.use||[]).map((u,i)=>`${i+1}. ${u}`).join('\n')+(d.warn?`\n注意：${d.warn}`:'')))}" target="_blank" rel="noopener">用 LINE 傳使用方式</a><button class="btn ghost" id="ucBack">看商品介紹</button></div></div>`;
+ $('ttsBtn2').onclick=e=>speak(txt,e.currentTarget);
+ $('askB').onclick=()=>track('ask',d.id,'qr');
  $('ucBack').onclick=()=>openItem(d.id);
+ if(!dlg.open)dlg.showModal();
 }
 $('dlgX').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener('close',()=>{if(location.hash&&byId[location.hash.slice(1)])history.replaceState(null,'',location.pathname+location.search)});
-const fromHash=()=>{const h=location.hash.slice(1);if(byId[h])openItem(h)};
-addEventListener('hashchange',fromHash);
+dlg.addEventListener('close',()=>{try{speechSynthesis.cancel()}catch(e){}speaking=null;if(location.hash&&byId[location.hash.slice(1)])history.replaceState(null,'',location.pathname+location.search)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h])openItem(h)});
+
+/* 我的清單與家人共享清單 */
+function listText(ids,title){let s=0;const lines=ids.map(i=>byId[i]).filter(Boolean).map(d=>{s+=d.p;return `・${d.n} ${nt(d.p)}`});return `${title||'我的昇活家清單'}\n${lines.join('\n')}\n合計 ${nt(s)}\n${SITE}`}
+function openMyList(){
+ const items=MY.map(i=>byId[i]).filter(Boolean);const sum=items.reduce((a,d)=>a+d.p,0);
+ $('dlgBody').innerHTML=`<div class="db" style="max-width:640px;margin:0 auto"><h2>我的清單</h2>
+ ${items.length?`<ul class="lst">${items.map(d=>`<li><span class="nm"><button class="more" style="border:0;min-height:0" data-d="${d.id}">${esc(d.n)}</button></span><span>${nt(d.p)}</span><button class="rm" data-rm="${d.id}" aria-label="移除 ${esc(d.n)}">×</button></li>`).join('')}</ul><div class="total"><span>合計</span><span>${nt(sum)}</span></div>
+ <div class="row"><a class="btn line" id="myLine" href="${esc(lineURL(listText(MY)))}" target="_blank" rel="noopener">用 LINE 傳清單</a><button class="btn ghost" id="mkShared">建立家人共享清單</button></div>
+ <p style="font-size:.85rem;margin-top:10px">家人共享清單：兄弟姊妹打開同一個連結，誰買了就打勾，不會重複買。</p><div id="sharedOut"></div>`
+ :'<p>還沒有收藏的商品。在商品卡片右上角按愛心，就會加到這裡。</p>'}</div>`;
+ const b=$('dlgBody');
+ b.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{setMy(MY.filter(i=>i!==x.dataset.rm));openMyList()});
+ b.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>openItem(x.dataset.d));
+ if($('myLine'))$('myLine').onclick=()=>track('share','','list');
+ if($('mkShared'))$('mkShared').onclick=async()=>{
+  const out=$('sharedOut');
+  if(DEMO){out.innerHTML='<p class="note">家人共享清單在正式網站才能使用。</p>';return}
+  out.innerHTML='<p class="note">建立中…</p>';
+  try{const j=await postJSON('/lists',{title:'爸媽家要補的東西',items:MY});const url=SITE+'/?list='+j.id;track('list','','shared');
+   out.innerHTML=`<div class="copyrow"><input readonly value="${esc(url)}" aria-label="共享清單連結"><button class="btn ghost" id="cpS">複製</button></div><div class="row"><a class="btn line" href="${esc(lineURL('爸媽家要補的東西，誰買了就打勾：\n'+url))}" target="_blank" rel="noopener">傳到家人群組</a><a class="btn ghost" href="${esc(url)}">打開共享清單</a></div>`;
+   $('cpS').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('cpS').textContent='已複製'}catch(e){$('cpS').textContent='請手動複製'}};
+  }catch(e){out.innerHTML=`<p class="note">${esc(e.message)}</p>`}
+ };
+ if(!dlg.open)dlg.showModal();
+}
+$('listBtn').onclick=openMyList;
+async function openShared(id){
+ let L;
+ const draw=()=>{
+  const name=store.get('shj-name','');
+  $('dlgBody').innerHTML=`<div class="db" style="max-width:680px;margin:0 auto"><h2>${esc(L.title)}</h2><p>這是家人共享清單，有連結的人都能打勾。買了就勾起來，寫上你的名字。</p>
+  <label class="field" style="margin-top:14px">你的名字<input type="text" id="myName" value="${esc(name)}" maxlength="12" placeholder="例如：大哥"></label>
+  <ul class="lst">${L.items.map((x,i)=>{const d=byId[x.id];return `<li class="${x.done?'done':''}"><input type="checkbox" data-i="${i}" ${x.done?'checked':''} aria-label="已買 ${esc(d?d.n:x.id)}"><span class="nm">${d?esc(d.n):'（商品已下架）'}</span><span style="color:var(--soft);font-size:.85rem">${x.done&&x.by?esc(x.by)+' 買了':''}</span>${d?`<button class="rm" data-o="${d.id}" aria-label="看 ${esc(d.n)}">›</button>`:''}</li>`}).join('')}</ul>
+  <div class="row"><button class="btn ghost" id="shReload">重新整理</button><button class="btn ghost" id="shAdd">把我的清單加進來</button></div><p class="status" id="shStat"></p></div>`;
+  const b=$('dlgBody');
+  $('myName').oninput=e=>store.set('shj-name',e.target.value.trim());
+  b.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>openItem(x.dataset.o));
+  b.querySelector('.lst').onchange=async e=>{const c=e.target.closest('[data-i]');if(!c)return;const x=L.items[+c.dataset.i];x.done=c.checked;x.by=c.checked?store.get('shj-name',''):'';await save()};
+  $('shReload').onclick=load;
+  $('shAdd').onclick=async()=>{const have=new Set(L.items.map(x=>x.id));MY.forEach(i=>{if(!have.has(i))L.items.push({id:i,done:false,by:''})});await save()};
+ };
+ const save=async()=>{try{await postJSON('/lists/'+id,{items:L.items},'PUT');draw();$('shStat').textContent='已儲存'}catch(e){$('shStat').textContent=e.message}};
+ const load=async()=>{try{L=(await api('/lists/'+id)).list;draw()}catch(e){$('dlgBody').innerHTML=`<div class="db"><h2>找不到這份清單</h2><p>${esc(e.message)}</p></div>`}if(!dlg.open)dlg.showModal()};
+ await load();
+}
+
+/* 情境組合 */
+function renderBundles(){
+ $('bundleList').innerHTML=BUNDLES.map(b=>{const items=b.items.map(i=>byId[i]).filter(Boolean);if(!items.length)return'';const sum=items.reduce((a,d)=>a+d.p,0);
+  return `<div class="bd"><h3>${esc(b.name)}</h3><p>${esc(b.intro)}</p><ul>${items.map(d=>`<li><button data-d="${d.id}"><span>${esc(d.n)}</span><span>${nt(d.p)}</span></button></li>`).join('')}</ul><div class="tot"><span>合計</span><span>${nt(sum)}</span></div><div class="row" style="margin-top:0"><button class="btn ghost" data-badd="${b.id}">全部加入我的清單</button><a class="btn line" data-bline="${b.id}" href="${esc(lineURL(listText(items.map(d=>d.id),'昇活家・'+b.name)))}" target="_blank" rel="noopener">用 LINE 傳</a></div></div>`}).join('');
+}
+$('bundleList').addEventListener('click',e=>{const a=e.target.closest('[data-badd]');if(a){const b=BUNDLES.find(x=>x.id===a.dataset.badd);setMy([...MY,...b.items.filter(i=>byId[i])]);a.textContent='已加入清單';track('bundle',b.id,'add')}const l=e.target.closest('[data-bline]');if(l)track('bundle',l.dataset.bline,'share')});
 
 /* 逛一間家 */
 let room='bed';
@@ -409,22 +667,63 @@ function renderRoom(){
  const [name,desc]=ROOMS[room],all=D.filter(d=>d.room===room),items=all.slice(0,8);
  $('roomPanel').innerHTML=`<h3>${name}</h3><p>${desc}　共 ${all.length} 件</p><ul>${items.map(d=>`<li><button data-d="${d.id}"><span>${esc(d.n)}</span><span>${arrow}</span></button></li>`).join('')}</ul>`;
 }
-svg.addEventListener('click',e=>{const g=e.target.closest('.room');if(g){room=g.dataset.r;renderRoom()}});
-svg.addEventListener('keydown',e=>{const g=e.target.closest('.room');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();room=g.dataset.r;renderRoom()}});
-$('roomPanel').onclick=e=>{const b=e.target.closest('[data-d]');if(b)openItem(b.dataset.d)};
+const pickRoom=r=>{room=r;renderRoom();track('room',r)};
+svg.addEventListener('click',e=>{const g=e.target.closest('.room');if(g)pickRoom(g.dataset.r)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.room');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickRoom(g.dataset.r)}});
+
+/* AI 幫你找 */
+const miniList=items=>`<div class="mini">${items.map(x=>{const d=byId[x.id];return d?`<button data-d="${d.id}"><span class="th">${pic(d)}</span><span><b>${esc(d.n)}</b><small>${esc(x.why||d.why)}</small></span></button>`:''}).join('')}</div>`;
+const aiOff=()=>DEMO?'AI 功能在正式網站才能使用。':'AI 功能尚未啟用。';
+$('findBtn').onclick=async()=>{
+ const text=$('findText').value.trim(),out=$('findRes');
+ if(!text){out.innerHTML='<p class="note">先說說看，或打字描述遇到的狀況。</p>';return}
+ if(!AI_ON){out.innerHTML=`<p class="note">${aiOff()}</p>`;return}
+ $('findBtn').disabled=true;out.innerHTML='<p class="note">AI 正在幫你挑選…</p>';
+ try{const j=await postJSON('/ai/find',{text});track('ai','','find');
+  out.innerHTML=`<p class="reply">${esc(j.reply)}</p>${j.items.length?miniList(j.items):'<p class="note">目前沒有找到合適的選物，可以到下方許願池告訴我們。</p>'}`}
+ catch(e){out.innerHTML=`<p class="note">${esc(e.message)}</p>`}
+ $('findBtn').disabled=false;
+};
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=$('micBtn');
+ if(!SR){btn.onclick=()=>{$('findRes').innerHTML='<p class="note">這個瀏覽器不支援語音輸入，請直接打字，或用手機鍵盤上的麥克風。</p>'};return}
+ let rec=null;
+ btn.onclick=()=>{
+  if(rec){rec.stop();return}
+  rec=new SR();rec.lang='zh-TW';rec.interimResults=true;rec.continuous=false;
+  const base=$('findText').value;btn.classList.add('on');btn.setAttribute('aria-label','說完了，停止');
+  rec.onresult=e=>{let s='';for(const r of e.results)s+=r[0].transcript;$('findText').value=(base?base+' ':'')+s};
+  rec.onerror=()=>{$('findRes').innerHTML='<p class="note">沒有聽清楚，請再按一次麥克風，或直接打字。</p>'};
+  rec.onend=()=>{btn.classList.remove('on');btn.setAttribute('aria-label','按下開始說話');rec=null;if($('findText').value.trim())$('findBtn').click()};
+  try{rec.start()}catch(e){rec=null;btn.classList.remove('on')}
+ };
+})();
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=1024,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('照片處理失敗')),'image/jpeg',.82);URL.revokeObjectURL(img.src)};img.onerror=()=>rej(new Error('無法讀取這張照片'));img.src=URL.createObjectURL(file)})}
+$('photoFile').onchange=async e=>{
+ const f=e.target.files[0],out=$('photoRes');if(!f)return;
+ const prev=$('photoPrev');prev.src=URL.createObjectURL(f);prev.hidden=false;
+ if(!AI_ON){out.innerHTML=`<p class="note">${aiOff()}</p>`;return}
+ out.innerHTML='<p class="note">AI 正在看照片…</p>';
+ try{const blob=await shrink(f);const fd=new FormData();fd.append('file',blob,'photo.jpg');fd.append('room',$('photoRoom').value);
+  const j=await api('/ai/photo',{method:'POST',body:fd});track('ai','','photo');
+  out.innerHTML=`${j.observations.length?`<ul class="obs">${j.observations.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}${j.items.length?miniList(j.items):''}`}
+ catch(err){out.innerHTML=`<p class="note">${esc(err.message)}</p>`}
+ e.target.value='';
+};
 
 /* 安心檢查 */
 const ans={};
 function renderQuiz(){
- $('quiz').innerHTML=QZ.map(([q],i)=>`<div class="q"><span>${i+1}. ${q}</span><div class="yn" role="group" aria-label="${q}"><button data-q="${i}" data-a="1" aria-pressed="${ans[i]===1}">是</button><button data-q="${i}" data-a="0" aria-pressed="${ans[i]===0}">否</button></div></div>`).join('')+`<div class="row"><button class="btn ghost" id="qReset">重新填寫</button></div>`;
+ $('quiz').innerHTML=QZ.map(([qq],i)=>`<div class="q"><span>${i+1}. ${qq}</span><div class="yn" role="group" aria-label="${qq}"><button data-q="${i}" data-a="1" aria-pressed="${ans[i]===1}">是</button><button data-q="${i}" data-a="0" aria-pressed="${ans[i]===0}">否</button></div></div>`).join('')+`<div class="row"><button class="btn ghost" id="qReset">重新填寫</button></div>`;
  $('qReset').onclick=()=>{for(const k in ans)delete ans[k];renderQuiz()};
- const done=Object.keys(ans).length,yes=QZ.filter((q,i)=>ans[i]===1).map(q=>byId[q[1]]).filter(Boolean);
+ const done=Object.keys(ans).length,yes=QZ.filter((x,i)=>ans[i]===1).map(x=>byId[x[1]]).filter(Boolean);
  if(!done){$('quizRes').innerHTML='<h3>你的專屬清單</h3><p class="hint">回答左邊的問題，清單會在這裡出現。</p>';return}
  const txt='爸媽家安心檢查結果，建議可以準備：\n'+(yes.length?yes.map((d,i)=>`${i+1}. ${d.n}`).join('\n'):'目前狀況都很好！')+`\n看看選物：${SITE}`;
- $('quizRes').innerHTML=`<h3>你的專屬清單</h3><p class="hint">已回答 ${done} / ${QZ.length} 題</p>${yes.length?`<ol>${yes.map(d=>`<li><button data-d="${d.id}">${esc(d.n)}</button> <span class="hint">${nt(d.p)}</span></li>`).join('')}</ol>`:'<p>目前看起來都很好，維持現在的生活習慣就很棒。</p>'}<div class="row"><a class="btn line" href="${esc(lineURL(txt))}" target="_blank" rel="noopener">用 LINE 傳給家人</a></div>`;
+ $('quizRes').innerHTML=`<h3>你的專屬清單</h3><p class="hint">已回答 ${done} / ${QZ.length} 題</p>${yes.length?`<ol>${yes.map(d=>`<li><button data-d="${d.id}">${esc(d.n)}</button> <span class="hint">${nt(d.p)}</span></li>`).join('')}</ol>`:'<p>目前看起來都很好，維持現在的生活習慣就很棒。</p>'}<div class="row">${yes.length?'<button class="btn ghost" id="qAdd">全部加入我的清單</button>':''}<a class="btn line" id="qLine" href="${esc(lineURL(txt))}" target="_blank" rel="noopener">用 LINE 傳給家人</a></div>`;
+ if($('qAdd'))$('qAdd').onclick=()=>{setMy([...MY,...yes.map(d=>d.id)]);$('qAdd').textContent='已加入清單'};
+ $('qLine').onclick=()=>track('quiz','','share');
+ if(done===QZ.length)track('quiz','','done');
 }
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){ans[b.dataset.q]=+b.dataset.a;renderQuiz()}});
-$('quizRes').onclick=e=>{const b=e.target.closest('[data-d]');if(b)openItem(b.dataset.d)};
 
 /* 送禮清單 */
 const G={who:'parents',bud:1000,occ:'newyear'};
@@ -437,35 +736,102 @@ function renderGift(){
  let sum=0;const pick=[];for(const id of PRI[G.who]){const d=byId[id];if(!d)continue;if(sum+d.p<=G.bud&&pick.length<4){pick.push(d);sum+=d.p}}
  const msg=G.who==='self'?'辛苦了，這是給自己的小獎勵。':MSG[G.occ];
  const txt=`昇活家送禮清單（預算 ${nt(G.bud)}）\n`+pick.map(d=>`・${d.n} ${nt(d.p)}`).join('\n')+`\n合計 ${nt(sum)}\n\n卡片：${msg}`;
- $('giftRes').innerHTML=`<h3>為你配好的清單</h3><ol>${pick.map(d=>`<li><button data-d="${d.id}">${esc(d.n)}</button> <span class="hint">${nt(d.p)}</span></li>`).join('')}</ol><div class="total"><span>合計</span><span>${nt(sum)}</span></div><h3 style="margin-top:22px">卡片上可以寫</h3><p class="cardmsg">${esc(msg)}</p><div class="row"><a class="btn line" href="${esc(lineURL(txt))}" target="_blank" rel="noopener">用 LINE 傳清單</a><button class="btn ghost" id="gCopy">複製清單</button></div><p class="status" id="gStat"></p>`;
+ $('giftRes').innerHTML=`<h3>為你配好的清單</h3><ol>${pick.map(d=>`<li><button data-d="${d.id}">${esc(d.n)}</button> <span class="hint">${nt(d.p)}</span></li>`).join('')}</ol><div class="total"><span>合計</span><span>${nt(sum)}</span></div><h3 style="margin-top:22px">卡片上可以寫</h3><p class="cardmsg">${esc(msg)}</p><div class="row"><a class="btn line" id="gLine" href="${esc(lineURL(txt))}" target="_blank" rel="noopener">用 LINE 傳清單</a><button class="btn ghost" id="gCopy">複製清單</button><button class="btn ghost" id="gAdd">加入我的清單</button></div><p class="status" id="gStat"></p>`;
  $('gCopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('gStat').textContent='已複製，可以貼到任何地方。'}catch(e){$('gStat').textContent='這裡無法自動複製，請改用 LINE 傳送。'}};
+ $('gAdd').onclick=()=>{setMy([...MY,...pick.map(d=>d.id)]);$('gStat').textContent='已加入我的清單'};
+ $('gLine').onclick=()=>track('gift','',G.who);
 }
-document.querySelector('#gift .panel').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;G[k]=k==='bud'?+b.dataset.v:b.dataset.v;renderGift()});
-$('giftRes').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)openItem(b.dataset.d)});
+$('giftForm').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;G[k]=k==='bud'?+b.dataset.v:b.dataset.v;renderGift()});
+
+/* 真人試用 */
+async function renderTrials(){
+ const box=$('trialList');
+ const crit='<div class="trial"><div><b>拿得穩嗎</b><span>重量、握感、手小或手沒力時好不好拿</span></div><div><b>看得懂嗎</b><span>不看說明，第一次能不能自己用</span></div><div><b>用得久嗎</b><span>用滿兩週後，還會不會繼續用</span></div><div><b>不適合誰</b><span>試用中發現的限制，誠實寫出來</span></div></div>';
+ box.innerHTML=crit+'<p class="note">第一批試用者招募中，紀錄會陸續公開。</p>';
+ if(DEMO)return;
+ try{const j=await api('/trials');if(j.trials.length)box.innerHTML=crit+`<div class="bundles">${j.trials.map(trialHTML).join('')}</div>`}catch(e){}
+}
 
 /* 許願池 */
 const wl=$('wList'),ws=$('wStatus');
-const showW=arr=>{wl.innerHTML=arr.length?arr.map(w=>`<li>${esc(w.text)}<small>${esc(w.name||'匿名')}・${esc(w.date||'')}</small>${w.reply?`<small style="color:#f3c39b">昇活家回覆：${esc(w.reply)}</small>`:''}</li>`).join(''):'<li style="color:#c9d9d5">還沒有願望，成為第一個許願的人吧。</li>'};
-showW([]);
-async function loadApiWishes(){try{const r=await fetch(API_URL+'/wishes');const j=await r.json();showW(j.wishes||[])}catch(e){ws.textContent='許願池暫時無法讀取。'}}
-loadApiWishes();
+const showW=arr=>{wl.innerHTML=arr.length?arr.map(w=>`<li>${esc(w.text)}<small>${esc(w.name||'匿名')}・${esc(w.date||'')}</small>${w.reply?`<small style="color:#f3c39b">昇活家回覆：${esc(w.reply)}</small>`:''}</li>`).join(''):'<li style="color:#c9d9d5">還沒有公開的願望，成為第一個許願的人吧。</li>'};
+async function loadWishes(){if(DEMO){showW([]);return}try{const j=await api('/wishes');showW(j.wishes||[])}catch(e){ws.textContent='許願池暫時無法讀取。'}}
 $('wSend').onclick=async()=>{
  const text=$('wText').value.trim(),name=$('wName').value.trim();
  if(!text){ws.textContent='先寫下你的困擾喔。';return}
-  $('wSend').disabled=true;ws.textContent='送出中…';
-  try{const r=await fetch(API_URL+'/wishes',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,name,website:$('wHp').value})});const j=await r.json();if(!j.ok){ws.textContent=j.error||'送出失敗，請稍後再試。';$('wSend').disabled=false;return}$('wText').value='';ws.textContent='收到了！我們看過後會公開在這裡。'}catch(e){ws.textContent='送出失敗，請稍後再試。'}
-  $('wSend').disabled=false;
+ if(DEMO){ws.textContent='預覽模式：正式網站才會送出。';return}
+ $('wSend').disabled=true;ws.textContent='送出中…';
+ try{await postJSON('/wishes',{text,name,website:$('wHp').value});$('wText').value='';ws.textContent='收到了！我們看過後會公開在這裡。'}catch(e){ws.textContent=e.message}
+ $('wSend').disabled=false;
 };
 
+/* 小幫手：滑到哪裡，就給那一區的使用建議 */
+const TIPS={
+ top:['第一次來嗎？可以從「情境找物」挑一個爸媽最近遇到的狀況，或用「AI 幫你找」直接說出困擾。','字太小的話，按右上角「字級」調大一點。'],
+ sit:['點上面的情境按鈕就能篩選。每張卡片下方橘色線寫的是「不適合誰」，買之前看一下。','看到喜歡的，按圖片右上角的愛心，先收進「我的清單」。'],
+ bundles:['一組照顧一個生活情境。按「全部加入我的清單」，再整份用 LINE 傳給家人討論。'],
+ home:['點平面圖上的房間，右邊會列出那個空間的選物。浴室和臥室最多人看。'],
+ ai:['按麥克風用說的就好，例如「我爸彎腰撿東西很吃力」。','也可以拍一張浴室或玄關的照片，照片不會保存。'],
+ check:['七題回答完，右邊就有清單，可以一鍵加入我的清單，或傳給兄弟姊妹。'],
+ gift:['選對象、預算和節日，卡片上的話也幫你寫好了，複製就能用。'],
+ trial:['想當試用者，按「報名成為試用者」用 LINE 告訴我們。'],
+ wish:['找不到需要的東西？寫在這裡，我們會回覆，也可能做成下一件自製品。'],
+ faq:['出貨和退換貨由購買的平台處理；商品使用有問題，用 LINE 問我們最快。']
+};
+const SECN={top:'首頁',sit:'情境找物',bundles:'情境組合',home:'逛一間家',ai:'AI 幫你找',check:'安心檢查',gift:'送禮清單',trial:'真人試用',wish:'許願池',faq:'常見問題'};
+let cur='top';const seen=new Set();let tipTimer;
+const hp=$('hpanel'),ht=$('htip'),hb=$('hbody');
+function helperIntro(){
+ hb.innerHTML=`<p class="hmsg">你現在在「${SECN[cur]}」。<br>${TIPS[cur].map(esc).join('<br>')}</p><div class="hq"><button data-hq="怎麼收藏商品給家人看？">怎麼收藏給家人看？</button><button data-hq="要在哪裡買？">要在哪裡買？</button><button data-hq="字太小怎麼辦？">字太小怎麼辦？</button><button data-hq="怎麼退換貨？">怎麼退換貨？</button></div>`;
+}
+function showTip(){
+ if(!hp.hidden||seen.has(cur))return;seen.add(cur);
+ ht.textContent=TIPS[cur][0];ht.hidden=false;clearTimeout(tipTimer);tipTimer=setTimeout(()=>{ht.hidden=true},7000);
+}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cur=e.target.dataset.help||e.target.id||'top';if(TIPS[cur])showTip()}},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('[data-help],#top').forEach(s=>io.observe(s));
+const openHelper=()=>{hp.hidden=false;ht.hidden=true;$('hbtn').setAttribute('aria-expanded','true');helperIntro();$('hq').focus()};
+$('hbtn').onclick=()=>hp.hidden?openHelper():($('hclose').click());
+ht.onclick=openHelper;
+$('hclose').onclick=()=>{hp.hidden=true;$('hbtn').setAttribute('aria-expanded','false')};
+async function askHelper(qq){
+ hb.insertAdjacentHTML('beforeend',`<p class="hmsg me">${esc(qq)}</p>`);
+ const p=document.createElement('p');p.className='hmsg';p.textContent='想一下…';hb.appendChild(p);hb.scrollTop=hb.scrollHeight;
+ if(!AI_ON){p.textContent=localAnswer(qq);hb.scrollTop=hb.scrollHeight;return}
+ try{const j=await postJSON('/ai/help',{question:qq,section:SECN[cur]});p.textContent=j.answer||localAnswer(qq);track('ai','','help')}catch(e){p.textContent=localAnswer(qq)}
+ hb.scrollTop=hb.scrollHeight;
+}
+function localAnswer(qq){
+ if(/收藏|清單|家人/.test(qq))return'在商品卡片右上角按愛心，就會加到右上角的「我的清單」。打開清單可以用 LINE 傳，或建立家人共享清單。';
+ if(/買|平台|蝦皮|momo|PChome|Amazon/i.test(qq))return'點商品，在「選擇你習慣的平台購買」選一個平台，都是昇活家官方賣場。';
+ if(/字|看不清|太小/.test(qq))return'按右上角的「字級」，選一個看起來最舒服的大小。';
+ if(/退|換|出貨|訂單/.test(qq))return'出貨和退換貨請到購買的平台訂單頁處理；有問題也可以用 LINE 問我們。';
+ return TIPS[cur].join(' ')+'　其他問題可以用 LINE 問我們。';
+}
+hb.addEventListener('click',e=>{const b=e.target.closest('[data-hq]');if(b)askHelper(b.dataset.hq)});
+$('hform').onsubmit=e=>{e.preventDefault();const v=$('hq').value.trim();if(!v)return;$('hq').value='';askHelper(v)};
+
+/* 啟動 */
+function loadScript(src){return new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=()=>r(true);s.onerror=()=>r(false);document.head.appendChild(s)})}
 async function boot(){
- if(API_URL){
-  try{const r=await fetch(API_URL+'/products');const j=await r.json();
-   if(j.products&&j.products.length)D=j.products;
-   const st=j.settings||{};if(/^https:\/\//.test(st.line_oa||''))LINE_OA=st.line_oa;if(/^https:\/\//.test(st.site_url||''))SITE=st.site_url;
-  }catch(e){}
+ try{
+  const j=await api('/products');
+  if(j.products&&j.products.length)D=j.products;
+  if(Array.isArray(j.bundles))BUNDLES=j.bundles;
+  AI_ON=!!j.ai;
+  const st=j.settings||{};if(/^https:\/\//.test(st.line_oa||''))LINE_OA=st.line_oa;if(/^https:\/\//.test(st.site_url||''))SITE=st.site_url.replace(/\/$/,'');
+ }catch(e){
+  DEMO=true;$('demoNote').hidden=false;
+  if(await loadScript('products.js')&&window.SHJ_PRODUCTS)D=window.SHJ_PRODUCTS.map(d=>Object.assign({ic:d.id,pl:-1},d,CMAP[d.id]||{}));
  }
  byId=Object.fromEntries(D.map(d=>[d.id,d]));
- renderSeason();renderGrid();renderRoom();renderQuiz();renderGift();fromHash();
+ setMy(MY);
+ renderSeason();renderGrid();renderBundles();renderRoom();renderQuiz();renderGift();renderTrials();loadWishes();
+ const params=new URLSearchParams(location.search),open=window.SHJ_OPEN;
+ if(open&&byId[open.id]){if(open.qr){useCard(byId[open.id],true);track('qr',open.id)}else openItem(open.id)}
+ else if(params.get('list'))openShared(params.get('list'));
+ else if(byId[location.hash.slice(1)])openItem(location.hash.slice(1));
+ else if(store.get('shj-size',null)===null)setTimeout(()=>{if(!dlg.open)sizeDialog(true)},900);
 }
 boot();
 }

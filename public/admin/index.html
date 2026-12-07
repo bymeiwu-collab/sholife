@@ -92,11 +92,23 @@ h3.sec{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;margin:1
 .up{display:flex;gap:12px;align-items:center}.up img{width:84px;height:84px;object-fit:cover;background:var(--tint)}
 .file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .user{color:#c9d9d5;font-size:13px}
+.bars{display:grid;gap:6px}
+.bar2{display:grid;grid-template-columns:minmax(0,9em) 1fr 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar2 i{display:block;height:14px;background:var(--teal);min-width:2px}
+.bar2 span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.box{background:#fff;border:1px solid var(--line);padding:18px 20px}
+.box h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;margin:0 0 12px}
+.spark{display:flex;align-items:flex-end;gap:2px;height:90px;border-bottom:1px solid var(--line)}
+.spark i{flex:1;background:var(--teal);min-height:1px}
+.qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.qr img{width:132px;height:132px;image-rendering:pixelated;background:#fff;border:1px solid var(--line)}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div class="toast" id="toast" role="status"></div>
+<script src="qrcode.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
